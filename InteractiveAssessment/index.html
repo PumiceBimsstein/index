@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI対話型 構造化ヒアリング・診断アプリ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-GvrOXuhMATgEsSwCs4smul74iXGOixntILdUW9XmUC6+HX0sLNAK3q71HotJqlAn" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" integrity="sha384-cpW21h6RZv/phavutF+AuVYrr+dA8xD9zs6FwLpaCct6O9ctzYFfFr4dgmgccOTx" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      const pendingElements = new Set();
+
+      function parseMathSegments(input) {
+        const segments = [];
+        let buf = "";
+        let i = 0;
+
+        const flushText = () => {
+          if (buf.length > 0) {
+            segments.push({ type: "text", value: buf });
+            buf = "";
+          }
+        };
+
+        while (i < input.length) {
+          if (input[i] === "\\" && input[i + 1] === "$") {
+            buf += "$";
+            i += 2;
+            continue;
+          }
+
+          if (input[i] === "$" && input[i + 1] === "$") {
+            const closeIdx = findClosingDoubleDollar(input, i + 2);
+            if (closeIdx !== -1) {
+              const expr = input.slice(i + 2, closeIdx).trim();
+              if (expr.length > 0) {
+                flushText();
+                segments.push({ type: "math", displayMode: true, value: expr });
+                i = closeIdx + 2;
+                continue;
+              }
+            }
+          }
+
+          if (input[i] === "$" && input[i + 1] !== "$") {
+            const closeIdx = findClosingSingleDollar(input, i + 1);
+            if (closeIdx !== -1) {
+              const expr = input.slice(i + 1, closeIdx);
+              if (expr.length > 0 && !/^\s/.test(expr) && !/\s$/.test(expr)) {
+                flushText();
+                segments.push({ type: "math", displayMode: false, value: expr });
+                i = closeIdx + 1;
+                continue;
+              }
+            }
+          }
+
+          buf += input[i];
+          i += 1;
+        }
+
+        flushText();
+        return segments;
+      }
+
+      function findClosingDoubleDollar(str, start) {
+        let i = start;
+        while (i < str.length - 1) {
+          if (str[i] === "\\") {
+            i += 2;
+            continue;
+          }
+          if (str[i] === "$" && str[i + 1] === "$") {
+            return i;
+          }
+          i += 1;
+        }
+        return -1;
+      }
+
+      function findClosingSingleDollar(str, start) {
+        let i = start;
+        while (i < str.length) {
+          if (str[i] === "\\") {
+            i += 2;
+            continue;
+          }
+          if (str[i] === "\n") {
+            return -1;
+          }
+          if (str[i] === "$") {
+            if (str[i + 1] === "$") {
+              return -1;
+            }
+            return i;
+          }
+          i += 1;
+        }
+        return -1;
+      }
+
+      function appendTextWithBreaks(parent, text) {
+        const lines = text.split("\n");
+        lines.forEach((line, idx) => {
+          if (idx > 0) {
+            parent.appendChild(document.createElement("br"));
+          }
+          if (line.length > 0) {
+            parent.appendChild(document.createTextNode(line));
+          }
+        });
+      }
+
+      class KatexTextElement extends HTMLElement {
+        static get observedAttributes() {
+          return ["content"];
+        }
+
+        constructor() {
+          super();
+          this._content = "";
+          this._renderedKey = null;
+        }
+
+        get content() {
+          return this._content;
+        }
+
+        set content(value) {
+          const next = value == null ? "" : String(value);
+          if (this._content !== next) {
+            this._content = next;
+            this.renderContent();
+          }
+        }
+
+        attributeChangedCallback(name, _oldValue, newValue) {
+          if (name === "content") {
+            this.content = newValue;
+          }
+        }
+
+        connectedCallback() {
+          if (this.hasAttribute("content") && !this._content) {
+            this._content = this.getAttribute("content") || "";
+          }
+          this.renderContent();
+        }
+
+        disconnectedCallback() {
+          pendingElements.delete(this);
+        }
+
+        renderContent() {
+          if (!this.isConnected) return;
+
+          const hasKatex = typeof window.katex !== "undefined";
+          const renderKey = (hasKatex ? "k:" : "p:") + this._content;
+          if (this._renderedKey === renderKey) return;
+          this._renderedKey = renderKey;
+
+          this.textContent = "";
+
+          if (!hasKatex) {
+            appendTextWithBreaks(this, this._content);
+            pendingElements.add(this);
+            return;
+          }
+
+          pendingElements.delete(this);
+          const segments = parseMathSegments(this._content);
+
+          for (const seg of segments) {
+            if (seg.type === "text") {
+              appendTextWithBreaks(this, seg.value);
+            } else {
+              const container = document.createElement(seg.displayMode ? "div" : "span");
+              container.className = seg.displayMode ? "katex-block-wrap" : "katex-inline-wrap";
+              try {
+                window.katex.render(seg.value, container, {
+                  displayMode: seg.displayMode,
+                  throwOnError: false
+                });
+              } catch (_e) {
+                container.textContent = seg.value;
+              }
+              this.appendChild(container);
+            }
+          }
+        }
+      }
+
+      if (!customElements.get("katex-text")) {
+        customElements.define("katex-text", KatexTextElement);
+      }
+
+      window.addEventListener("load", function () {
+        if (typeof window.katex !== "undefined") {
+          for (const el of Array.from(pendingElements)) {
+            el.renderContent();
+          }
+        }
+      });
+    })();
+  </script>
+
+  <script src="main.js"></script>
+  <script src="elm.js"></script>
+</body>
+</html>
