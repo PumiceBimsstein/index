@@ -5903,7 +5903,7 @@ var $author$project$View$viewTopBarActions = function (currentPage) {
 				A2(
 				$author$project$View$Common$viewIf,
 				!_Utils_eq(currentPage, $author$project$Types$ImportPage),
-				A2($author$project$View$viewNavButton, $author$project$Types$ImportPage, '＋ 新しい質問リストを読み込む')),
+				A2($author$project$View$viewNavButton, $author$project$Types$ImportPage, '＋ 質問データ読み込み')),
 				A2(
 				$author$project$View$Common$viewIf,
 				!_Utils_eq(currentPage, $author$project$Types$GuidePage),
@@ -7226,9 +7226,9 @@ var $author$project$View$Guide$viewFlowSection = A2(
 				]),
 			_List_fromArray(
 				[
-					A3($author$project$View$Guide$viewStep, '1', '初期プロンプトをAIに貼り付ける', 'ホームの「初期プロンプト」をコピーし、お使いの生成AI（ChatGPT / Claude / Gemini など）の新しいチャットに貼り付けて、取り組みたいテーマ（数学の苦手診断、旅行計画、要件定義など）を伝えます。'),
-					A3($author$project$View$Guide$viewStep, '2', 'AIが出力したJSONを読み込む', 'AIが質問リストをJSON形式で出力したらコピーし、ヘッダーの「＋ 新しい質問リストを読み込む」から貼り付けて読み込みます。'),
-					A3($author$project$View$Guide$viewStep, '3', '一問一答で回答する', '1問ずつ集中して回答します。答えにくいものは「保留」や「対象外」にし、補足や「勘で答えた」などのメモを残せます。'),
+					A3($author$project$View$Guide$viewStep, '1', '初期プロンプトをAIに渡す', 'ホームの「初期プロンプト」をコピーし、生成AI（ChatGPT / Claude / Gemini など）に貼り付けて、取り組みたいテーマ（数学の苦手診断、旅行計画、要件定義など）を伝えます。'),
+					A3($author$project$View$Guide$viewStep, '2', 'AIが出力したJSONを読み込む', 'AIが質問リストをJSON形式で出力したらコピーし、ヘッダーの「＋ 質問データを読み込み」から貼り付けて読み込みます。'),
+					A3($author$project$View$Guide$viewStep, '3', 'アプリ上で回答する', '1問ずつ提示される質問に回答します。答えにくいものは「保留」や「対象外」にし、補足や「勘で答えた」などのメモを残せます。'),
 					A3($author$project$View$Guide$viewStep, '4', '結果をAIに返して繰り返す', '「AIへ出力」から回答結果をコピーして同じAIチャットに送信します。追加の質問リスト（JSON）が返ってきたら再度読み込み、納得いくまで繰り返します。')
 				]))
 		]));
@@ -7243,7 +7243,7 @@ var $author$project$View$Guide$viewGuideActions = A2(
 	_List_fromArray(
 		[
 			A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, 0, '← ホームへ戻る'),
-			A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, 1, '＋ 新しい質問リストを読み込む')
+			A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, 1, '＋ 新しい質問データを読み込む')
 		]));
 var $elm$html$Html$ul = _VirtualDom_node('ul');
 var $author$project$View$Guide$viewStatusSection = A2(
@@ -7372,6 +7372,55 @@ var $author$project$View$Guide$viewMathNoteSection = A2(
 						]))
 				]))
 		]));
+var $author$project$View$Guide$viewOverviewSection = A2(
+	$elm$html$Html$section,
+	_List_fromArray(
+		[
+			$elm$html$Html$Attributes$class($author$project$View$Common$panelClass)
+		]),
+	_List_fromArray(
+		[
+			A2(
+			$elm$html$Html$h2,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$sectionTitleClass)
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text('このアプリの目的')
+				])),
+			A2(
+			$elm$html$Html$p,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$mutedTextClass)
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text('ChatGPTなどの対話型AIが作成した質問に、1問ずつ集中して答えるためのシンプルな回答支援アプリです。AIと直接のやり取りを減らして、時間と消費トークンを節約できます。')
+				])),
+			A2(
+			$elm$html$Html$p,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$mutedTextClass)
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text('チャット上で大量の質問に答える手間をなくし、「AIが質問を作る → アプリで答える → 結果をAIに返す」のサイクルで、要件定義や旅行計画、各種診断などをスムーズに進められます。')
+				])),
+			A2(
+			$elm$html$Html$p,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$mutedTextClass)
+				]),
+			_List_fromArray(
+				[
+					$elm$html$Html$text('アカウント登録は不要で、入力した内容はすべてブラウザ内に自動保存されます。')
+				]))
+		]));
 var $elm$html$Html$kbd = _VirtualDom_node('kbd');
 var $author$project$View$Guide$viewKbdRow = F2(
 	function (keys, desc) {
@@ -7496,7 +7545,7 @@ var $author$project$View$Guide$view = A2(
 			$elm$html$Html$Attributes$class($author$project$View$Common$pageStackClass)
 		]),
 	_List_fromArray(
-		[$author$project$View$Guide$viewFlowSection, $author$project$View$Guide$viewStatusSection, $author$project$View$Guide$viewShortcutSection, $author$project$View$Guide$viewMathNoteSection, $author$project$View$Guide$viewGuideActions]));
+		[$author$project$View$Guide$viewOverviewSection, $author$project$View$Guide$viewFlowSection, $author$project$View$Guide$viewStatusSection, $author$project$View$Guide$viewShortcutSection, $author$project$View$Guide$viewMathNoteSection, $author$project$View$Guide$viewGuideActions]));
 var $author$project$View$Answer$BackToHome = {$: 0};
 var $author$project$View$Answer$viewNotFound = A2(
 	$elm$html$Html$div,
@@ -7927,11 +7976,11 @@ var $author$project$View$Answer$viewFreeTextInput = F4(
 				]),
 			_List_Nil);
 	});
-var $elm$html$Html$Attributes$name = $elm$html$Html$Attributes$stringProperty('name');
-var $elm$html$Html$label = _VirtualDom_node('label');
-var $elm$html$Html$Attributes$checked = $elm$html$Html$Attributes$boolProperty('checked');
 var $author$project$View$Answer$choiceItemClass = function (isSelected) {
 	return isSelected ? 'editor-choice-item editor-choice-selected' : 'editor-choice-item';
+};
+var $author$project$View$Answer$boolToAriaChecked = function (flag) {
+	return flag ? 'true' : 'false';
 };
 var $author$project$View$Answer$SelectSingleOption = F3(
 	function (a, b, c) {
@@ -7947,26 +7996,30 @@ var $author$project$View$Answer$viewSingleOption = F6(
 				$elm$html$Html$Attributes$id('answer-focus-target')
 			]) : _List_Nil;
 		return A2(
-			$elm$html$Html$label,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class(
-					$author$project$View$Answer$choiceItemClass(isSelected))
-				]),
+			$elm$html$Html$button,
+			_Utils_ap(
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$type_('button'),
+						$elm$html$Html$Attributes$class(
+						$author$project$View$Answer$choiceItemClass(isSelected)),
+						A2($elm$html$Html$Attributes$attribute, 'role', 'radio'),
+						A2(
+						$elm$html$Html$Attributes$attribute,
+						'aria-checked',
+						$author$project$View$Answer$boolToAriaChecked(isSelected)),
+						$elm$html$Html$Events$onClick(
+						A3($author$project$View$Answer$SelectSingleOption, sid, qid, opt))
+					]),
+				focusAttr),
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$input,
-					_Utils_ap(
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$type_('radio'),
-								$elm$html$Html$Attributes$name('single-' + qid),
-								$elm$html$Html$Attributes$checked(isSelected),
-								$elm$html$Html$Events$onClick(
-								A3($author$project$View$Answer$SelectSingleOption, sid, qid, opt))
-							]),
-						focusAttr),
+					$elm$html$Html$span,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('editor-choice-marker editor-choice-radio')
+						]),
 					_List_Nil),
 					A2(
 					$elm$html$Html$span,
@@ -8021,16 +8074,13 @@ var $author$project$View$Answer$viewSingleChoiceList = F4(
 			$elm$html$Html$div,
 			_List_fromArray(
 				[
-					$elm$html$Html$Attributes$class('editor-choice-list')
+					$elm$html$Html$Attributes$class('editor-choice-list'),
+					A2($elm$html$Html$Attributes$attribute, 'role', 'radiogroup')
 				]),
 			A2(
 				$elm$core$List$indexedMap,
 				A4($author$project$View$Answer$viewSingleOption, sid, qid, selected, focusIdx),
 				options));
-	});
-var $elm$core$Basics$always = F2(
-	function (a, _v0) {
-		return a;
 	});
 var $elm$core$List$any = F2(
 	function (isOkay, list) {
@@ -8062,17 +8112,6 @@ var $elm$core$List$member = F2(
 			},
 			xs);
 	});
-var $elm$html$Html$Events$targetChecked = A2(
-	$elm$json$Json$Decode$at,
-	_List_fromArray(
-		['target', 'checked']),
-	$elm$json$Json$Decode$bool);
-var $elm$html$Html$Events$onCheck = function (tagger) {
-	return A2(
-		$elm$html$Html$Events$on,
-		'change',
-		A2($elm$json$Json$Decode$map, tagger, $elm$html$Html$Events$targetChecked));
-};
 var $author$project$View$Answer$ToggleMultipleOption = F3(
 	function (a, b, c) {
 		return {$: 7, a: a, b: b, c: c};
@@ -8085,26 +8124,30 @@ var $author$project$View$Answer$viewMultipleOption = F5(
 				$elm$html$Html$Attributes$id('answer-focus-target')
 			]) : _List_Nil;
 		return A2(
-			$elm$html$Html$label,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$class(
-					$author$project$View$Answer$choiceItemClass(isSelected))
-				]),
+			$elm$html$Html$button,
+			_Utils_ap(
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$type_('button'),
+						$elm$html$Html$Attributes$class(
+						$author$project$View$Answer$choiceItemClass(isSelected)),
+						A2($elm$html$Html$Attributes$attribute, 'role', 'checkbox'),
+						A2(
+						$elm$html$Html$Attributes$attribute,
+						'aria-checked',
+						$author$project$View$Answer$boolToAriaChecked(isSelected)),
+						$elm$html$Html$Events$onClick(
+						A3($author$project$View$Answer$ToggleMultipleOption, sid, qid, opt))
+					]),
+				focusAttr),
 			_List_fromArray(
 				[
 					A2(
-					$elm$html$Html$input,
-					_Utils_ap(
-						_List_fromArray(
-							[
-								$elm$html$Html$Attributes$type_('checkbox'),
-								$elm$html$Html$Attributes$checked(isSelected),
-								$elm$html$Html$Events$onCheck(
-								$elm$core$Basics$always(
-									A3($author$project$View$Answer$ToggleMultipleOption, sid, qid, opt)))
-							]),
-						focusAttr),
+					$elm$html$Html$span,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class('editor-choice-marker editor-choice-checkbox')
+						]),
 					_List_Nil),
 					A2(
 					$elm$html$Html$span,
@@ -8143,7 +8186,8 @@ var $author$project$View$Answer$viewMultipleChoiceList = F4(
 			$elm$html$Html$div,
 			_List_fromArray(
 				[
-					$elm$html$Html$Attributes$class('editor-choice-list')
+					$elm$html$Html$Attributes$class('editor-choice-list'),
+					A2($elm$html$Html$Attributes$attribute, 'role', 'group')
 				]),
 			A2(
 				$elm$core$List$indexedMap,
@@ -8364,6 +8408,7 @@ var $author$project$View$Answer$viewQuestionHeader = function (question) {
 				$author$project$View$Answer$viewQuestionDescription(question.au))
 			]));
 };
+var $elm$html$Html$label = _VirtualDom_node('label');
 var $author$project$View$Common$fieldLabelClass = 'field-label';
 var $author$project$View$Answer$UpdateDraftText = function (a) {
 	return {$: 16, a: a};
@@ -11045,6 +11090,10 @@ var $author$project$Main$updateUi = F2(
 		}
 	});
 var $elm$core$Process$sleep = _Process_sleep;
+var $elm$core$Basics$always = F2(
+	function (a, _v0) {
+		return a;
+	});
 var $author$project$Main$AutoDismissToast = function (a) {
 	return {$: 6, a: a};
 };

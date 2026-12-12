@@ -871,6 +871,11 @@
 }
 
 .editor-choice-item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -887,16 +892,64 @@
   background-color: var(--bg-elevated);
 }
 
-.editor-choice-item input {
-  accent-color: var(--gold);
+.editor-choice-marker {
+  position: relative;
   width: 16px;
   height: 16px;
-  cursor: pointer;
+  border: 1.5px solid var(--text-dim);
+  background-color: var(--input-bg);
   flex-shrink: 0;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.app-root[data-theme="light"] .editor-choice-item input {
-  accent-color: var(--accent-primary);
+.editor-choice-radio {
+  border-radius: 50%;
+}
+
+.editor-choice-checkbox {
+  border-radius: 2px;
+}
+
+.editor-choice-selected .editor-choice-radio {
+  border-color: var(--gold);
+}
+
+.editor-choice-selected .editor-choice-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background-color: var(--gold);
+}
+
+.editor-choice-selected .editor-choice-checkbox {
+  border-color: var(--gold);
+  background-color: var(--gold);
+}
+
+.editor-choice-selected .editor-choice-checkbox::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--btn-primary-color);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.app-root[data-theme="light"] .editor-choice-selected .editor-choice-radio {
+  border-color: var(--accent-primary);
+}
+
+.app-root[data-theme="light"] .editor-choice-selected .editor-choice-radio::after {
+  background-color: var(--accent-primary);
+}
+
+.app-root[data-theme="light"] .editor-choice-selected .editor-choice-checkbox {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary);
 }
 
 .editor-choice-selected,
@@ -1327,6 +1380,10 @@ textarea:focus-visible {
     justify-content: flex-start;
   }
 
+  .editor-shell {
+    padding-bottom: 76px;
+  }
+
   .editor-canvas {
     padding: 18px 16px;
   }
@@ -1337,7 +1394,24 @@ textarea:focus-visible {
   }
 
   .editor-nav-actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background-color: var(--topbar-bg);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border-line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
     justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.14);
+  }
+
+  .editor-nav-actions .btn {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 8px;
   }
 
   .editor-bool-btn {
