@@ -257,13 +257,17 @@
    -------------------------------------------------------------------------- */
 
 .banners {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
   max-width: 1020px;
-  width: 100%;
-  margin: 16px auto 0;
-  padding: 0 24px;
+  width: calc(100% - 48px);
+  z-index: 40;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  pointer-events: none;
 }
 
 .banner {
@@ -275,6 +279,8 @@
   border: 1px solid var(--border-line);
   font-family: var(--font-ui);
   font-size: 0.88em;
+  box-shadow: var(--card-shadow);
+  pointer-events: auto;
 }
 
 .banner-error {
@@ -783,11 +789,21 @@
 }
 
 .meta-status {
+  display: inline-block;
+  min-width: 6.4em;
+  text-align: center;
+  white-space: nowrap;
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.78em;
   padding: 1px 8px;
   border: 1px solid currentColor;
+}
+
+.meta-unanswered {
+  color: var(--text-dim);
+  background-color: transparent;
+  border-color: var(--border-line);
 }
 
 .meta-answered {

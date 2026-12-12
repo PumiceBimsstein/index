@@ -519,11 +519,11 @@ function _Debug_crash_UNUSED(identifier, fact1, fact2, fact3, fact4)
 
 function _Debug_regionToString(region)
 {
-	if (region.ao._ === region.aA._)
+	if (region.aq.aa === region.aD.aa)
 	{
-		return 'on line ' + region.ao._;
+		return 'on line ' + region.aq.aa;
 	}
-	return 'on lines ' + region.ao._ + ' through ' + region.aA._;
+	return 'on lines ' + region.aq.aa + ' through ' + region.aD.aa;
 }
 
 
@@ -1907,9 +1907,9 @@ var _Platform_worker = F4(function(impl, flagDecoder, debugMetadata, args)
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bc,
-		impl.bn,
-		impl.bA,
+		impl.bg,
+		impl.br,
+		impl.bE,
 		function() { return function() {} }
 	);
 });
@@ -2773,9 +2773,9 @@ var _VirtualDom_mapEventTuple = F2(function(func, tuple)
 var _VirtualDom_mapEventRecord = F2(function(func, record)
 {
 	return {
-		ap: func(record.ap),
-		aw: record.aw,
-		av: record.av
+		as: func(record.as),
+		az: record.az,
+		ay: record.ay
 	}
 });
 
@@ -3043,11 +3043,11 @@ function _VirtualDom_makeCallback(eventNode, initialHandler)
 		// 3 = Custom
 
 		var value = result.a;
-		var message = !tag ? value : tag < 3 ? value.a : value.ap;
-		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.aw;
+		var message = !tag ? value : tag < 3 ? value.a : value.as;
+		var stopPropagation = tag == 1 ? value.b : tag == 3 && value.az;
 		var currentEventNode = (
 			stopPropagation && event.stopPropagation(),
-			(tag == 2 ? value.b : tag == 3 && value.av) && event.preventDefault(),
+			(tag == 2 ? value.b : tag == 3 && value.ay) && event.preventDefault(),
 			eventNode
 		);
 		var tagger;
@@ -4034,11 +4034,11 @@ var _Browser_element = _Debugger_element || F4(function(impl, flagDecoder, debug
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bc,
-		impl.bn,
-		impl.bA,
+		impl.bg,
+		impl.br,
+		impl.bE,
 		function(sendToApp, initialModel) {
-			var view = impl.be;
+			var view = impl.bi;
 			/**/
 			var domNode = args['node'];
 			//*/
@@ -4070,12 +4070,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 	return _Platform_initialize(
 		flagDecoder,
 		args,
-		impl.bc,
-		impl.bn,
-		impl.bA,
+		impl.bg,
+		impl.br,
+		impl.bE,
 		function(sendToApp, initialModel) {
-			var divertHrefToApp = impl.am && impl.am(sendToApp)
-			var view = impl.be;
+			var divertHrefToApp = impl.ao && impl.ao(sendToApp)
+			var view = impl.bi;
 			var title = _VirtualDom_doc.title;
 			var bodyNode = _VirtualDom_doc.body;
 			var currNode = _VirtualDom_virtualize(bodyNode);
@@ -4083,12 +4083,12 @@ var _Browser_document = _Debugger_document || F4(function(impl, flagDecoder, deb
 			{
 				_VirtualDom_divertHrefToApp = divertHrefToApp;
 				var doc = view(model);
-				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.a9);
+				var nextNode = _VirtualDom_node('body')(_List_Nil)(doc.bd);
 				var patches = _VirtualDom_diff(currNode, nextNode);
 				bodyNode = _VirtualDom_applyPatches(bodyNode, currNode, patches, sendToApp);
 				currNode = nextNode;
 				_VirtualDom_divertHrefToApp = 0;
-				(title !== doc.bh) && (_VirtualDom_doc.title = title = doc.bh);
+				(title !== doc.bl) && (_VirtualDom_doc.title = title = doc.bl);
 			});
 		}
 	);
@@ -4144,12 +4144,12 @@ function _Browser_makeAnimator(model, draw)
 
 function _Browser_application(impl)
 {
-	var onUrlChange = impl.bu;
-	var onUrlRequest = impl.bw;
+	var onUrlChange = impl.by;
+	var onUrlRequest = impl.bA;
 	var key = function() { key.a(onUrlChange(_Browser_getUrl())); };
 
 	return _Browser_document({
-		am: function(sendToApp)
+		ao: function(sendToApp)
 		{
 			key.a = sendToApp;
 			_Browser_window.addEventListener('popstate', key);
@@ -4165,9 +4165,9 @@ function _Browser_application(impl)
 					var next = $elm$url$Url$fromString(href).a;
 					sendToApp(onUrlRequest(
 						(next
-							&& curr.a$ === next.a$
-							&& curr.aC === next.aC
-							&& curr.aM.a === next.aM.a
+							&& curr.a3 === next.a3
+							&& curr.aF === next.aF
+							&& curr.aP.a === next.aP.a
 						)
 							? $elm$browser$Browser$Internal(next)
 							: $elm$browser$Browser$External(href)
@@ -4175,13 +4175,13 @@ function _Browser_application(impl)
 				}
 			});
 		},
-		bc: function(flags)
+		bg: function(flags)
 		{
-			return A3(impl.bc, flags, _Browser_getUrl(), key);
+			return A3(impl.bg, flags, _Browser_getUrl(), key);
 		},
-		be: impl.be,
-		bn: impl.bn,
-		bA: impl.bA
+		bi: impl.bi,
+		br: impl.br,
+		bE: impl.bE
 	});
 }
 
@@ -4247,17 +4247,17 @@ var _Browser_decodeEvent = F2(function(decoder, event)
 function _Browser_visibilityInfo()
 {
 	return (typeof _VirtualDom_doc.hidden !== 'undefined')
-		? { bl: 'hidden', bi: 'visibilitychange' }
+		? { bp: 'hidden', bm: 'visibilitychange' }
 		:
 	(typeof _VirtualDom_doc.mozHidden !== 'undefined')
-		? { bl: 'mozHidden', bi: 'mozvisibilitychange' }
+		? { bp: 'mozHidden', bm: 'mozvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.msHidden !== 'undefined')
-		? { bl: 'msHidden', bi: 'msvisibilitychange' }
+		? { bp: 'msHidden', bm: 'msvisibilitychange' }
 		:
 	(typeof _VirtualDom_doc.webkitHidden !== 'undefined')
-		? { bl: 'webkitHidden', bi: 'webkitvisibilitychange' }
-		: { bl: 'hidden', bi: 'visibilitychange' };
+		? { bp: 'webkitHidden', bm: 'webkitvisibilitychange' }
+		: { bp: 'hidden', bm: 'visibilitychange' };
 }
 
 
@@ -4338,12 +4338,12 @@ var _Browser_call = F2(function(functionName, id)
 function _Browser_getViewport()
 {
 	return {
-		aO: _Browser_getScene(),
-		a0: {
-			ax: _Browser_window.pageXOffset,
-			ay: _Browser_window.pageYOffset,
-			aP: _Browser_doc.documentElement.clientWidth,
-			aR: _Browser_doc.documentElement.clientHeight
+		aR: _Browser_getScene(),
+		a4: {
+			aA: _Browser_window.pageXOffset,
+			aB: _Browser_window.pageYOffset,
+			aS: _Browser_doc.documentElement.clientWidth,
+			aU: _Browser_doc.documentElement.clientHeight
 		}
 	};
 }
@@ -4353,8 +4353,8 @@ function _Browser_getScene()
 	var body = _Browser_doc.body;
 	var elem = _Browser_doc.documentElement;
 	return {
-		aP: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
-		aR: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
+		aS: Math.max(body.scrollWidth, body.offsetWidth, elem.scrollWidth, elem.offsetWidth, elem.clientWidth),
+		aU: Math.max(body.scrollHeight, body.offsetHeight, elem.scrollHeight, elem.offsetHeight, elem.clientHeight)
 	};
 }
 
@@ -4377,15 +4377,15 @@ function _Browser_getViewportOf(id)
 	return _Browser_withNode(id, function(node)
 	{
 		return {
-			aO: {
-				aP: node.scrollWidth,
-				aR: node.scrollHeight
+			aR: {
+				aS: node.scrollWidth,
+				aU: node.scrollHeight
 			},
-			a0: {
-				ax: node.scrollLeft,
-				ay: node.scrollTop,
-				aP: node.clientWidth,
-				aR: node.clientHeight
+			a4: {
+				aA: node.scrollLeft,
+				aB: node.scrollTop,
+				aS: node.clientWidth,
+				aU: node.clientHeight
 			}
 		};
 	});
@@ -4415,18 +4415,18 @@ function _Browser_getElement(id)
 		var x = _Browser_window.pageXOffset;
 		var y = _Browser_window.pageYOffset;
 		return {
-			aO: _Browser_getScene(),
-			a0: {
-				ax: x,
-				ay: y,
-				aP: _Browser_doc.documentElement.clientWidth,
-				aR: _Browser_doc.documentElement.clientHeight
+			aR: _Browser_getScene(),
+			a4: {
+				aA: x,
+				aB: y,
+				aS: _Browser_doc.documentElement.clientWidth,
+				aU: _Browser_doc.documentElement.clientHeight
 			},
-			bo: {
-				ax: x + rect.left,
-				ay: y + rect.top,
-				aP: rect.width,
-				aR: rect.height
+			bs: {
+				aA: x + rect.left,
+				aB: y + rect.top,
+				aS: rect.width,
+				aU: rect.height
 			}
 		};
 	});
@@ -4880,25 +4880,25 @@ var $elm$core$Array$treeFromBuilder = F2(
 	});
 var $elm$core$Array$builderToArray = F2(
 	function (reverseNodeList, builder) {
-		if (!builder.c) {
+		if (!builder.d) {
 			return A4(
 				$elm$core$Array$Array_elm_builtin,
-				$elm$core$Elm$JsArray$length(builder.d),
+				$elm$core$Elm$JsArray$length(builder.e),
 				$elm$core$Array$shiftStep,
 				$elm$core$Elm$JsArray$empty,
-				builder.d);
+				builder.e);
 		} else {
 			var correctNodeList = reverseNodeList ? $elm$core$List$reverse(builder.f) : builder.f;
-			var treeLen = builder.c * $elm$core$Array$branchFactor;
+			var treeLen = builder.d * $elm$core$Array$branchFactor;
 			var depth = $elm$core$Basics$floor(
 				A2($elm$core$Basics$logBase, $elm$core$Array$branchFactor, treeLen - 1));
-			var tree = A2($elm$core$Array$treeFromBuilder, correctNodeList, builder.c);
+			var tree = A2($elm$core$Array$treeFromBuilder, correctNodeList, builder.d);
 			return A4(
 				$elm$core$Array$Array_elm_builtin,
-				$elm$core$Elm$JsArray$length(builder.d) + treeLen,
+				$elm$core$Elm$JsArray$length(builder.e) + treeLen,
 				A2($elm$core$Basics$max, 5, depth * $elm$core$Array$shiftStep),
 				tree,
-				builder.d);
+				builder.e);
 		}
 	});
 var $elm$core$Array$initializeHelp = F5(
@@ -4909,7 +4909,7 @@ var $elm$core$Array$initializeHelp = F5(
 				return A2(
 					$elm$core$Array$builderToArray,
 					false,
-					{d: tail, f: nodeList, c: (len / $elm$core$Array$branchFactor) | 0});
+					{e: tail, f: nodeList, d: (len / $elm$core$Array$branchFactor) | 0});
 			} else {
 				var leaf = $elm$core$Array$Leaf(
 					A3($elm$core$Elm$JsArray$initialize, $elm$core$Array$branchFactor, fromIndex, fn));
@@ -5334,7 +5334,7 @@ var $elm$core$List$filterMap = F2(
 	});
 var $author$project$Main$ParsedFlags = F3(
 	function (surveys, settings, storageError) {
-		return {a: surveys, g: settings, C: storageError};
+		return {a: surveys, g: settings, D: storageError};
 	});
 var $elm$core$Maybe$withDefault = F2(
 	function (_default, maybe) {
@@ -5353,11 +5353,11 @@ var $author$project$Types$Medium = 1;
 var $author$project$Types$JsonOnly = 2;
 var $author$project$Types$Settings = F3(
 	function (theme, fontSize, defaultExportMode) {
-		return {bg: theme, bp: fontSize, X: defaultExportMode};
+		return {bk: theme, bt: fontSize, Y: defaultExportMode};
 	});
 var $author$project$Types$FullPrompt = 1;
 var $author$project$Types$CompactPrompt = 0;
-var $author$project$Types$defaultSettings = {bg: 0, bp: 1, X: 0};
+var $author$project$Types$defaultSettings = {bk: 0, bt: 1, Y: 0};
 var $author$project$Codec$decodeSettings = function () {
 	var exportDec = A2(
 		$elm$json$Json$Decode$map,
@@ -5398,19 +5398,19 @@ var $author$project$Codec$decodeSettings = function () {
 			_List_fromArray(
 				[
 					A2($elm$json$Json$Decode$field, 'theme', themeDec),
-					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.bg)
+					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.bk)
 				])),
 		$elm$json$Json$Decode$oneOf(
 			_List_fromArray(
 				[
 					A2($elm$json$Json$Decode$field, 'fontSize', fontDec),
-					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.bp)
+					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.bt)
 				])),
 		$elm$json$Json$Decode$oneOf(
 			_List_fromArray(
 				[
 					A2($elm$json$Json$Decode$field, 'defaultExportMode', exportDec),
-					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.X)
+					$elm$json$Json$Decode$succeed($author$project$Types$defaultSettings.Y)
 				])));
 }();
 var $elm$json$Json$Decode$int = _Json_decodeInt;
@@ -5429,7 +5429,7 @@ var $elm$json$Json$Decode$fail = _Json_fail;
 var $elm$json$Json$Decode$map7 = _Json_map7;
 var $author$project$Types$Survey = F7(
 	function (id, name, overview, createdAt, updatedAt, schemaVersion, questions) {
-		return {e: id, aE: name, bq: overview, br: createdAt, T: questions, bs: updatedAt, a6: schemaVersion};
+		return {b: id, aH: name, bu: overview, bv: createdAt, U: questions, bw: updatedAt, ba: schemaVersion};
 	});
 var $elm$core$Tuple$second = function (_v0) {
 	var y = _v0.b;
@@ -5442,7 +5442,7 @@ var $elm$core$String$isEmpty = function (string) {
 var $elm$json$Json$Decode$map8 = _Json_map8;
 var $author$project$Types$Question = F8(
 	function (id, category, text, description, format, answer, status, memo) {
-		return {e: id, ak: memo, r: text, aQ: answer, bk: format, aT: status, ar: category, au: description};
+		return {b: id, am: memo, r: text, aT: answer, bo: format, aW: status, au: category, ax: description};
 	});
 var $author$project$Types$Unanswered = 0;
 var $elm$core$String$trim = _String_trim;
@@ -5722,7 +5722,7 @@ var $author$project$Main$parseFlags = function (flagsValue) {
 		var decoded = _v0.a;
 		return decoded;
 	} else {
-		return {a: _List_Nil, g: $author$project$Types$defaultSettings, C: $elm$core$Maybe$Nothing};
+		return {a: _List_Nil, g: $author$project$Types$defaultSettings, D: $elm$core$Maybe$Nothing};
 	}
 };
 var $author$project$Main$GotTimeZone = function (a) {
@@ -5739,21 +5739,23 @@ var $author$project$View$Home$NoDeleteTarget = {$: 0};
 var $author$project$Main$buildInitialModel = function (parsed) {
 	return {
 		o: $author$project$Types$HomePage,
-		ae: $elm$time$Time$utc,
+		af: $elm$time$Time$utc,
 		A: $elm$core$Maybe$Nothing,
+		C: $elm$core$Maybe$Nothing,
 		a: parsed.a,
 		t: $author$project$View$Home$NotRenaming,
 		g: parsed.g,
-		aj: 0,
-		F: 0,
+		ak: 0,
+		al: 0,
+		G: 0,
 		u: '',
 		n: {r: '', y: $elm$core$Maybe$Nothing},
 		h: $author$project$View$Answer$NumberDraft(''),
-		C: parsed.C,
-		O: $author$project$View$Home$NoDeleteTarget,
+		D: parsed.D,
+		P: $author$project$View$Home$NoDeleteTarget,
 		j: $author$project$View$Answer$NotEditing,
-		W: false,
-		Y: false
+		X: false,
+		Z: false
 	};
 };
 var $author$project$Main$init = function (flagsValue) {
@@ -6028,34 +6030,34 @@ var $elm$core$Basics$round = _Basics_round;
 var $author$project$Types$computeStats = function (questions) {
 	var step = F2(
 		function (q, acc) {
-			var _v0 = q.aT;
+			var _v0 = q.aW;
 			switch (_v0) {
 				case 1:
 					return _Utils_update(
 						acc,
-						{k: acc.k + 1, M: acc.M + 1});
+						{k: acc.k + 1, N: acc.N + 1});
 				case 0:
 					return _Utils_update(
 						acc,
-						{k: acc.k + 1, V: acc.V + 1});
+						{k: acc.k + 1, W: acc.W + 1});
 				case 2:
 					return _Utils_update(
 						acc,
-						{k: acc.k + 1, R: acc.R + 1});
+						{k: acc.k + 1, S: acc.S + 1});
 				default:
 					return _Utils_update(
 						acc,
-						{k: acc.k + 1, N: acc.N + 1});
+						{k: acc.k + 1, O: acc.O + 1});
 			}
 		});
 	var counts = A3(
 		$elm$core$List$foldl,
 		step,
-		{k: 0, R: 0, M: 0, N: 0, V: 0},
+		{k: 0, S: 0, N: 0, O: 0, W: 0},
 		questions);
-	var effectiveTotal = counts.k - counts.N;
-	var percent = (effectiveTotal <= 0) ? ((counts.k > 0) ? 100 : 0) : $elm$core$Basics$round((counts.M / effectiveTotal) * 100);
-	return {k: counts.k, R: counts.R, M: counts.M, N: counts.N, V: counts.V, a7: effectiveTotal, a8: percent};
+	var effectiveTotal = counts.k - counts.O;
+	var percent = (effectiveTotal <= 0) ? ((counts.k > 0) ? 100 : 0) : $elm$core$Basics$round((counts.N / effectiveTotal) * 100);
+	return {k: counts.k, S: counts.S, N: counts.N, O: counts.O, W: counts.W, bb: effectiveTotal, bc: percent};
 };
 var $elm$core$Basics$ge = _Utils_ge;
 var $elm$core$Basics$negate = function (n) {
@@ -6075,9 +6077,9 @@ var $elm$time$Time$toCivil = function (minutes) {
 	var mp = (((5 * dayOfYear) + 2) / 153) | 0;
 	var month = mp + ((mp < 10) ? 3 : (-9));
 	return {
-		az: (dayOfYear - ((((153 * mp) + 2) / 5) | 0)) + 1,
-		aI: year + ((month <= 2) ? 1 : 0),
-		aL: month
+		aC: (dayOfYear - ((((153 * mp) + 2) / 5) | 0)) + 1,
+		aL: year + ((month <= 2) ? 1 : 0),
+		aO: month
 	};
 };
 var $elm$time$Time$posixToMillis = function (_v0) {
@@ -6093,8 +6095,8 @@ var $elm$time$Time$toAdjustedMinutesHelp = F3(
 			} else {
 				var era = eras.a;
 				var olderEras = eras.b;
-				if (_Utils_cmp(era.ao, posixMinutes) < 0) {
-					return posixMinutes + era.aS;
+				if (_Utils_cmp(era.aq, posixMinutes) < 0) {
+					return posixMinutes + era.aV;
 				} else {
 					var $temp$defaultOffset = defaultOffset,
 						$temp$posixMinutes = posixMinutes,
@@ -6123,7 +6125,7 @@ var $elm$time$Time$toAdjustedMinutes = F2(
 var $elm$time$Time$toDay = F2(
 	function (zone, time) {
 		return $elm$time$Time$toCivil(
-			A2($elm$time$Time$toAdjustedMinutes, zone, time)).az;
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).aC;
 	});
 var $elm$core$Basics$modBy = _Basics_modBy;
 var $elm$time$Time$toHour = F2(
@@ -6139,7 +6141,7 @@ var $elm$time$Time$toHour = F2(
 var $elm$time$Time$toYear = F2(
 	function (zone, time) {
 		return $elm$time$Time$toCivil(
-			A2($elm$time$Time$toAdjustedMinutes, zone, time)).aI;
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).aL;
 	});
 var $elm$time$Time$Apr = 3;
 var $elm$time$Time$Aug = 7;
@@ -6156,7 +6158,7 @@ var $elm$time$Time$Sep = 8;
 var $elm$time$Time$toMonth = F2(
 	function (zone, time) {
 		var _v0 = $elm$time$Time$toCivil(
-			A2($elm$time$Time$toAdjustedMinutes, zone, time)).aL;
+			A2($elm$time$Time$toAdjustedMinutes, zone, time)).aO;
 		switch (_v0) {
 			case 1:
 				return 0;
@@ -6238,7 +6240,7 @@ var $author$project$View$Common$formatDateTime = F2(
 		}
 	});
 var $author$project$View$Home$formatAnswerProgress = function (stats) {
-	return '回答 ' + ($elm$core$String$fromInt(stats.M) + (' / ' + ($elm$core$String$fromInt(stats.a7) + (' (' + ($elm$core$String$fromInt(stats.a8) + '%)')))));
+	return '回答 ' + ($elm$core$String$fromInt(stats.N) + (' / ' + ($elm$core$String$fromInt(stats.bb) + (' (' + ($elm$core$String$fromInt(stats.bc) + '%)')))));
 };
 var $author$project$View$Home$viewSurveyMeta = F3(
 	function (zone, updatedAt, stats) {
@@ -6287,7 +6289,7 @@ var $author$project$View$Common$viewProgressBar = function (stats) {
 						A2(
 						$elm$html$Html$Attributes$style,
 						'width',
-						$elm$core$String$fromInt(stats.a8) + '%')
+						$elm$core$String$fromInt(stats.bc) + '%')
 					]),
 				_List_Nil)
 			]));
@@ -6388,9 +6390,9 @@ var $author$project$View$Home$viewSurveyTitleOrRename = F2(
 	function (renaming, survey) {
 		if (renaming.$ === 1) {
 			var target = renaming.a;
-			return _Utils_eq(target.at, survey.e) ? $author$project$View$Home$viewRenameRow(target.al) : $author$project$View$Home$viewSurveyTitle(survey.aE);
+			return _Utils_eq(target.aw, survey.b) ? $author$project$View$Home$viewRenameRow(target.an) : $author$project$View$Home$viewSurveyTitle(survey.aH);
 		} else {
-			return $author$project$View$Home$viewSurveyTitle(survey.aE);
+			return $author$project$View$Home$viewSurveyTitle(survey.aH);
 		}
 	});
 var $author$project$View$Home$viewSurveyCardMain = F4(
@@ -6406,9 +6408,9 @@ var $author$project$View$Home$viewSurveyCardMain = F4(
 					A2($author$project$View$Home$viewSurveyTitleOrRename, renaming, survey),
 					A2(
 					$author$project$View$Common$viewIf,
-					!$elm$core$String$isEmpty(survey.bq),
-					$author$project$View$Home$viewSurveyOverview(survey.bq)),
-					A3($author$project$View$Home$viewSurveyMeta, zone, survey.bs, stats),
+					!$elm$core$String$isEmpty(survey.bu),
+					$author$project$View$Home$viewSurveyOverview(survey.bu)),
+					A3($author$project$View$Home$viewSurveyMeta, zone, survey.bw, stats),
 					$author$project$View$Common$viewProgressBar(stats)
 				]));
 	});
@@ -6489,32 +6491,32 @@ var $author$project$View$Home$viewSurveyCardActions = F2(
 					$author$project$View$Common$viewActionButton,
 					$author$project$View$Common$btnPrimarySmClass,
 					false,
-					$author$project$View$Home$OpenSurvey(survey.e),
+					$author$project$View$Home$OpenSurvey(survey.b),
 					'開く'),
 					A4(
 					$author$project$View$Common$viewActionButton,
 					$author$project$View$Common$btnSecondarySmClass,
 					false,
-					$author$project$View$Home$OpenList(survey.e),
+					$author$project$View$Home$OpenList(survey.b),
 					'一覧'),
 					A4(
 					$author$project$View$Common$viewActionButton,
 					$author$project$View$Common$btnSecondarySmClass,
 					false,
-					$author$project$View$Home$OpenExport(survey.e),
+					$author$project$View$Home$OpenExport(survey.b),
 					'出力'),
 					A4(
 					$author$project$View$Common$viewActionButton,
 					$author$project$View$Common$btnGhostSmClass,
 					false,
-					A2($author$project$View$Home$StartRename, survey.e, survey.aE),
+					A2($author$project$View$Home$StartRename, survey.b, survey.aH),
 					'名称変更'),
-					A2($author$project$View$Home$viewDeleteControls, deleteConfirm, survey.e)
+					A2($author$project$View$Home$viewDeleteControls, deleteConfirm, survey.b)
 				]));
 	});
 var $author$project$View$Home$viewSurveyCard = F4(
 	function (zone, renaming, deleteConfirm, survey) {
-		var stats = $author$project$Types$computeStats(survey.T);
+		var stats = $author$project$Types$computeStats(survey.U);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -6547,7 +6549,7 @@ var $author$project$View$Home$viewSurveyList = F2(
 				]),
 			A2(
 				$elm$core$List$map,
-				A3($author$project$View$Home$viewSurveyCard, props.ae, props.t, props.O),
+				A3($author$project$View$Home$viewSurveyCard, props.af, props.t, props.P),
 				surveys));
 	});
 var $author$project$View$Common$panelPlainClass = 'panel-plain';
@@ -6559,10 +6561,10 @@ var $author$project$View$Home$viewSavedSurveysSection = function (props) {
 		A2(
 			$elm$core$List$sortBy,
 			function ($) {
-				return $.bs;
+				return $.bw;
 			},
 			props.a));
-	var toggleLabel = props.W ? '閉じる' : '表示';
+	var toggleLabel = props.X ? '閉じる' : '表示';
 	var countText = '保存済みの質問リスト（' + ($elm$core$String$fromInt(
 		$elm$core$List$length(props.a)) + '件）');
 	return A2(
@@ -6595,7 +6597,7 @@ var $author$project$View$Home$viewSavedSurveysSection = function (props) {
 					])),
 				A2(
 				$author$project$View$Common$viewIf,
-				props.W,
+				props.X,
 				A2($author$project$View$Home$viewSurveyList, props, sortedSurveys))
 			]));
 };
@@ -6608,20 +6610,22 @@ var $author$project$View$Home$viewTogglePromptButton = function (showPrompt) {
 	var labelText = showPrompt ? '閉じる' : '表示';
 	return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnGhostSmClass, false, $author$project$View$Home$ToggleInitialPrompt, labelText);
 };
-var $author$project$View$Home$viewInitialPromptActions = function (showPrompt) {
-	return A2(
-		$elm$html$Html$div,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class($author$project$View$Common$btnGroupClass)
-			]),
-		_List_fromArray(
-			[
-				A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, $author$project$View$Home$CopyInitialPrompt, 'コピー'),
-				A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, $author$project$View$Home$DownloadInitialPrompt, 'ダウンロード'),
-				$author$project$View$Home$viewTogglePromptButton(showPrompt)
-			]));
-};
+var $author$project$View$Home$viewInitialPromptActions = F2(
+	function (showPrompt, isPromptCopied) {
+		var copyLabel = isPromptCopied ? 'コピーしました' : 'コピー';
+		return A2(
+			$elm$html$Html$div,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$btnGroupClass)
+				]),
+			_List_fromArray(
+				[
+					A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, $author$project$View$Home$CopyInitialPrompt, copyLabel),
+					A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, $author$project$View$Home$DownloadInitialPrompt, 'ダウンロード'),
+					$author$project$View$Home$viewTogglePromptButton(showPrompt)
+				]));
+	});
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
 var $author$project$View$Common$mutedTextClass = 'muted-text';
 var $author$project$View$Home$viewInitialPromptHeading = A2(
@@ -6678,29 +6682,30 @@ var $author$project$View$Home$viewInitialPromptPreview = A2(
 		[
 			$elm$html$Html$text($author$project$Prompts$initialPrompt)
 		]));
-var $author$project$View$Home$viewInitialPromptSection = function (showPrompt) {
-	return A2(
-		$elm$html$Html$section,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class($author$project$View$Common$panelClass)
-			]),
-		_List_fromArray(
-			[
-				A2(
-				$elm$html$Html$div,
-				_List_fromArray(
-					[
-						$elm$html$Html$Attributes$class($author$project$View$Common$panelHeaderRowClass)
-					]),
-				_List_fromArray(
-					[
-						$author$project$View$Home$viewInitialPromptHeading,
-						$author$project$View$Home$viewInitialPromptActions(showPrompt)
-					])),
-				A2($author$project$View$Common$viewIf, showPrompt, $author$project$View$Home$viewInitialPromptPreview)
-			]));
-};
+var $author$project$View$Home$viewInitialPromptSection = F2(
+	function (showPrompt, isPromptCopied) {
+		return A2(
+			$elm$html$Html$section,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$panelClass)
+				]),
+			_List_fromArray(
+				[
+					A2(
+					$elm$html$Html$div,
+					_List_fromArray(
+						[
+							$elm$html$Html$Attributes$class($author$project$View$Common$panelHeaderRowClass)
+						]),
+					_List_fromArray(
+						[
+							$author$project$View$Home$viewInitialPromptHeading,
+							A2($author$project$View$Home$viewInitialPromptActions, showPrompt, isPromptCopied)
+						])),
+					A2($author$project$View$Common$viewIf, showPrompt, $author$project$View$Home$viewInitialPromptPreview)
+				]));
+	});
 var $author$project$View$Home$view = function (props) {
 	return A2(
 		$elm$html$Html$div,
@@ -6710,7 +6715,7 @@ var $author$project$View$Home$view = function (props) {
 			]),
 		_List_fromArray(
 			[
-				$author$project$View$Home$viewInitialPromptSection(props.Y),
+				A2($author$project$View$Home$viewInitialPromptSection, props.Z, props.bF),
 				$author$project$View$Home$viewSavedSurveysSection(props)
 			]));
 };
@@ -6728,17 +6733,17 @@ var $author$project$View$List$SetQuestionFilter = F2(
 var $author$project$View$Common$viewListToggleButton = F2(
 	function (actions, activePage) {
 		if (!activePage) {
-			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, actions.bB, '回答に戻る');
+			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, actions.bG, '回答に戻る');
 		} else {
-			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, actions.bt, '質問一覧');
+			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, actions.bx, '質問一覧');
 		}
 	});
 var $author$project$View$Common$viewExportToggleButton = F2(
 	function (actions, activePage) {
 		if (activePage === 1) {
-			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, actions.bB, '回答に戻る');
+			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, actions.bG, '回答に戻る');
 		} else {
-			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, actions.bv, 'AIへ出力');
+			return A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnSecondarySmClass, false, actions.bz, 'AIへ出力');
 		}
 	});
 var $author$project$View$Common$viewSubHeaderButtons = F2(
@@ -6756,7 +6761,7 @@ var $author$project$View$Common$viewSubHeaderButtons = F2(
 				]));
 	});
 var $author$project$View$Common$formatStatsSummary = function (stats) {
-	return '全' + ($elm$core$String$fromInt(stats.k) + ('問 — 回答済み ' + ($elm$core$String$fromInt(stats.M) + (' · 未回答 ' + ($elm$core$String$fromInt(stats.V) + (' · 保留 ' + ($elm$core$String$fromInt(stats.R) + (' · 対象外 ' + ($elm$core$String$fromInt(stats.N) + ('（進捗 ' + ($elm$core$String$fromInt(stats.a8) + '%）')))))))))));
+	return '全' + ($elm$core$String$fromInt(stats.k) + ('問 — 回答済み ' + ($elm$core$String$fromInt(stats.N) + (' · 未回答 ' + ($elm$core$String$fromInt(stats.W) + (' · 保留 ' + ($elm$core$String$fromInt(stats.S) + (' · 対象外 ' + ($elm$core$String$fromInt(stats.O) + ('（進捗 ' + ($elm$core$String$fromInt(stats.bc) + '%）')))))))))));
 };
 var $author$project$View$Common$viewSubHeaderSummary = F2(
 	function (survey, stats) {
@@ -6773,7 +6778,7 @@ var $author$project$View$Common$viewSubHeaderSummary = F2(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(survey.aE)
+							$elm$html$Html$text(survey.aH)
 						])),
 					A2(
 					$elm$html$Html$p,
@@ -6834,13 +6839,13 @@ var $author$project$View$List$matchesFilter = F2(
 			case 0:
 				return true;
 			case 1:
-				return !question.aT;
+				return !question.aW;
 			case 2:
-				return question.aT === 1;
+				return question.aW === 1;
 			case 3:
-				return question.aT === 2;
+				return question.aW === 2;
 			default:
-				return question.aT === 3;
+				return question.aW === 3;
 		}
 	});
 var $author$project$Types$FilterAll = 0;
@@ -6879,25 +6884,25 @@ var $author$project$View$List$viewFilterBar = F3(
 					sid,
 					activeFilter,
 					1,
-					'未回答 ' + $elm$core$String$fromInt(stats.V)),
+					'未回答 ' + $elm$core$String$fromInt(stats.W)),
 					A4(
 					$author$project$View$List$viewFilterButton,
 					sid,
 					activeFilter,
 					2,
-					'回答済み ' + $elm$core$String$fromInt(stats.M)),
+					'回答済み ' + $elm$core$String$fromInt(stats.N)),
 					A4(
 					$author$project$View$List$viewFilterButton,
 					sid,
 					activeFilter,
 					3,
-					'保留 ' + $elm$core$String$fromInt(stats.R)),
+					'保留 ' + $elm$core$String$fromInt(stats.S)),
 					A4(
 					$author$project$View$List$viewFilterButton,
 					sid,
 					activeFilter,
 					4,
-					'対象外 ' + $elm$core$String$fromInt(stats.N))
+					'対象外 ' + $elm$core$String$fromInt(stats.O))
 				]));
 	});
 var $elm$virtual_dom$VirtualDom$node = function (tag) {
@@ -6932,7 +6937,7 @@ var $author$project$View$List$GoToQuestion = F2(
 	});
 var $author$project$View$List$formatListItemMeta = F2(
 	function (idx, question) {
-		return 'Q' + ($elm$core$String$fromInt(idx + 1) + ('  ·  ' + (question.ar + ('  ·  ' + question.e))));
+		return 'Q' + ($elm$core$String$fromInt(idx + 1) + ('  ·  ' + (question.au + ('  ·  ' + question.b))));
 	});
 var $author$project$View$List$viewListItemStatus = function (statusText) {
 	return A2(
@@ -7035,8 +7040,8 @@ var $author$project$View$List$viewQuestionListItem = F2(
 	function (sid, _v0) {
 		var idx = _v0.a;
 		var question = _v0.b;
-		var statusText = $author$project$View$List$formatStatusLabel(question.aT);
-		var preview = $author$project$View$List$formatAnswerPreview(question.aQ);
+		var statusText = $author$project$View$List$formatStatusLabel(question.aW);
+		var preview = $author$project$View$List$formatAnswerPreview(question.aT);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -7064,8 +7069,8 @@ var $author$project$View$List$viewQuestionListItem = F2(
 					$author$project$View$List$viewListItemAnswer(preview)),
 					A2(
 					$author$project$View$Common$viewIf,
-					!$elm$core$String$isEmpty(question.ak),
-					$author$project$View$List$viewListItemMemo(question.ak))
+					!$elm$core$String$isEmpty(question.am),
+					$author$project$View$List$viewListItemMemo(question.am))
 				]));
 	});
 var $author$project$View$List$viewFilteredQuestions = F2(
@@ -7095,7 +7100,7 @@ var $author$project$View$List$viewQuestionListPanel = F3(
 		var filteredIndexed = A2(
 			$elm$core$List$filter,
 			$author$project$View$List$matchesFilter(activeFilter),
-			A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, survey.T));
+			A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, survey.U));
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -7104,18 +7109,18 @@ var $author$project$View$List$viewQuestionListPanel = F3(
 				]),
 			_List_fromArray(
 				[
-					A3($author$project$View$List$viewFilterBar, survey.e, activeFilter, stats),
-					A2($author$project$View$List$viewFilteredQuestions, survey.e, filteredIndexed)
+					A3($author$project$View$List$viewFilterBar, survey.b, activeFilter, stats),
+					A2($author$project$View$List$viewFilteredQuestions, survey.b, filteredIndexed)
 				]));
 	});
 var $author$project$View$List$viewListContent = F2(
 	function (survey, activeFilter) {
 		var subHeaderActions = {
-			bt: A2($author$project$View$List$SetQuestionFilter, survey.e, activeFilter),
-			bv: $author$project$View$List$OpenExport(survey.e),
-			bB: $author$project$View$List$BackToAnswer(survey.e)
+			bx: A2($author$project$View$List$SetQuestionFilter, survey.b, activeFilter),
+			bz: $author$project$View$List$OpenExport(survey.b),
+			bG: $author$project$View$List$BackToAnswer(survey.b)
 		};
-		var stats = $author$project$Types$computeStats(survey.T);
+		var stats = $author$project$Types$computeStats(survey.U);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -7129,7 +7134,7 @@ var $author$project$View$List$viewListContent = F2(
 				]));
 	});
 var $author$project$View$List$view = function (props) {
-	var _v0 = props.Q;
+	var _v0 = props.R;
 	if (_v0.$ === 1) {
 		return A2(
 			$elm$html$Html$div,
@@ -7143,7 +7148,7 @@ var $author$project$View$List$view = function (props) {
 				]));
 	} else {
 		var survey = _v0.a;
-		return A2($author$project$View$List$viewListContent, survey, props.a4);
+		return A2($author$project$View$List$viewListContent, survey, props.a8);
 	}
 };
 var $elm$html$Html$ol = _VirtualDom_node('ol');
@@ -7907,7 +7912,7 @@ var $author$project$View$Answer$viewNumericInput = F4(
 			} else {
 				var errState = numberInput.a;
 				return _Utils_Tuple2(
-					errState.aB,
+					errState.aE,
 					$elm$core$Maybe$Just(errState.y));
 			}
 		}();
@@ -8196,20 +8201,20 @@ var $author$project$View$Answer$viewMultipleChoiceList = F4(
 	});
 var $author$project$View$Answer$viewAnswerInput = F4(
 	function (numberInput, sid, nextMsg, question) {
-		var _v0 = question.bk;
+		var _v0 = question.bo;
 		switch (_v0.$) {
 			case 0:
-				return A4($author$project$View$Answer$viewFreeTextInput, sid, question.e, nextMsg, question.aQ);
+				return A4($author$project$View$Answer$viewFreeTextInput, sid, question.b, nextMsg, question.aT);
 			case 1:
 				var options = _v0.a;
-				return A4($author$project$View$Answer$viewSingleChoiceList, sid, question.e, question.aQ, options);
+				return A4($author$project$View$Answer$viewSingleChoiceList, sid, question.b, question.aT, options);
 			case 2:
 				var options = _v0.a;
-				return A4($author$project$View$Answer$viewMultipleChoiceList, sid, question.e, question.aQ, options);
+				return A4($author$project$View$Answer$viewMultipleChoiceList, sid, question.b, question.aT, options);
 			case 3:
-				return A4($author$project$View$Answer$viewNumericInput, sid, question.e, nextMsg, numberInput);
+				return A4($author$project$View$Answer$viewNumericInput, sid, question.b, nextMsg, numberInput);
 			default:
-				return A3($author$project$View$Answer$viewBooleanInput, sid, question.e, question.aQ);
+				return A3($author$project$View$Answer$viewBooleanInput, sid, question.b, question.aT);
 		}
 	});
 var $author$project$View$Answer$viewAnswerArea = F4(
@@ -8271,7 +8276,7 @@ var $author$project$View$Answer$viewNavActions = F4(
 					'← 前へ'),
 					A2(
 					$author$project$View$Common$viewIf,
-					stats.V > 0,
+					stats.W > 0,
 					A2($author$project$View$Answer$viewNextUnansweredButton, sid, idx)),
 					A3($author$project$View$Answer$viewNextOrExportButton, sid, idx, totalCount)
 				]));
@@ -8349,12 +8354,12 @@ var $author$project$View$Answer$viewStatusActions = F2(
 				]),
 			_List_fromArray(
 				[
-					A3($author$project$View$Answer$viewPendingChipButton, sid, question.e, question.aT === 2),
-					A3($author$project$View$Answer$viewExcludedChipButton, sid, question.e, question.aT === 3),
+					A3($author$project$View$Answer$viewPendingChipButton, sid, question.b, question.aW === 2),
+					A3($author$project$View$Answer$viewExcludedChipButton, sid, question.b, question.aW === 3),
 					A2(
 					$author$project$View$Common$viewIf,
-					!_Utils_eq(question.aQ, $author$project$Types$NoAnswer),
-					A2($author$project$View$Answer$viewClearChipButton, sid, question.e))
+					!_Utils_eq(question.aT, $author$project$Types$NoAnswer),
+					A2($author$project$View$Answer$viewClearChipButton, sid, question.b))
 				]));
 	});
 var $author$project$View$Answer$viewEditorFooter = F5(
@@ -8404,8 +8409,8 @@ var $author$project$View$Answer$viewQuestionHeader = function (question) {
 					])),
 				A2(
 				$author$project$View$Common$viewIf,
-				!$elm$core$String$isEmpty(question.au),
-				$author$project$View$Answer$viewQuestionDescription(question.au))
+				!$elm$core$String$isEmpty(question.ax),
+				$author$project$View$Answer$viewQuestionDescription(question.ax))
 			]));
 };
 var $elm$html$Html$label = _VirtualDom_node('label');
@@ -8500,7 +8505,7 @@ var $author$project$View$Answer$viewEditQuestionBox = F3(
 						[
 							$elm$html$Html$text('カテゴリ')
 						])),
-					$author$project$View$Answer$viewDraftCategoryInput(draft.ar),
+					$author$project$View$Answer$viewDraftCategoryInput(draft.au),
 					A2(
 					$elm$html$Html$label,
 					_List_fromArray(
@@ -8522,7 +8527,7 @@ var $author$project$View$Answer$viewEditQuestionBox = F3(
 						[
 							$elm$html$Html$text('説明・補足')
 						])),
-					$author$project$View$Answer$viewDraftDescriptionInput(draft.au),
+					$author$project$View$Answer$viewDraftDescriptionInput(draft.ax),
 					A2($author$project$View$Answer$viewEditQuestionActions, sid, qid)
 				]));
 	});
@@ -8530,7 +8535,7 @@ var $author$project$View$Answer$viewQuestionBody = F3(
 	function (editState, sid, question) {
 		if (editState.$ === 1) {
 			var draft = editState.a;
-			return A3($author$project$View$Answer$viewEditQuestionBox, sid, question.e, draft);
+			return A3($author$project$View$Answer$viewEditQuestionBox, sid, question.b, draft);
 		} else {
 			return $author$project$View$Answer$viewQuestionHeader(question);
 		}
@@ -8563,12 +8568,21 @@ var $author$project$View$Answer$viewShortcutHint = function (format) {
 };
 var $author$project$View$Answer$formatQuestionMeta = F3(
 	function (idx, totalCount, question) {
-		return $elm$core$String$fromInt(idx + 1) + (' / ' + ($elm$core$String$fromInt(totalCount) + ('  ·  ' + (question.ar + ('  ·  ' + question.e)))));
+		return $elm$core$String$fromInt(idx + 1) + (' / ' + ($elm$core$String$fromInt(totalCount) + ('  ·  ' + (question.au + ('  ·  ' + question.b)))));
 	});
 var $author$project$View$Answer$viewStatusIndicator = function (status) {
 	switch (status) {
 		case 0:
-			return $elm$html$Html$text('');
+			return A2(
+				$elm$html$Html$span,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('meta-status meta-unanswered')
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text('● 未回答')
+					]));
 		case 1:
 			return A2(
 				$elm$html$Html$span,
@@ -8650,7 +8664,7 @@ var $author$project$View$Answer$viewEditorMetaRow = F4(
 									$elm$html$Html$text(
 									A3($author$project$View$Answer$formatQuestionMeta, idx, totalCount, question))
 								])),
-							$author$project$View$Answer$viewStatusIndicator(question.aT)
+							$author$project$View$Answer$viewStatusIndicator(question.aW)
 						])),
 					A2(
 					$author$project$View$Common$viewIf,
@@ -8672,14 +8686,14 @@ var $author$project$View$Answer$viewQuestionEditor = F6(
 					A4($author$project$View$Answer$viewEditorMetaRow, props.j, idx, totalCount, question),
 					A3($author$project$View$Answer$viewQuestionBody, props.j, sid, question),
 					A4($author$project$View$Answer$viewAnswerArea, props.h, sid, nextMsg, question),
-					A4($author$project$View$Answer$viewMemoArea, sid, question.e, nextMsg, question.ak),
+					A4($author$project$View$Answer$viewMemoArea, sid, question.b, nextMsg, question.am),
 					A5($author$project$View$Answer$viewEditorFooter, sid, stats, idx, totalCount, question),
-					$author$project$View$Answer$viewShortcutHint(question.bk)
+					$author$project$View$Answer$viewShortcutHint(question.bo)
 				]));
 	});
 var $author$project$View$Answer$viewCurrentQuestion = F5(
 	function (props, survey, stats, idx, totalCount) {
-		var _v0 = A2($author$project$View$Answer$getQuestionAt, idx, survey.T);
+		var _v0 = A2($author$project$View$Answer$getQuestionAt, idx, survey.U);
 		if (_v0.$ === 1) {
 			return A2(
 				$elm$html$Html$div,
@@ -8693,7 +8707,7 @@ var $author$project$View$Answer$viewCurrentQuestion = F5(
 					]));
 		} else {
 			var question = _v0.a;
-			return A6($author$project$View$Answer$viewQuestionEditor, props, survey.e, stats, idx, totalCount, question);
+			return A6($author$project$View$Answer$viewQuestionEditor, props, survey.b, stats, idx, totalCount, question);
 		}
 	});
 var $author$project$View$Answer$viewEditorProgressBar = function (completionPercent) {
@@ -8720,13 +8734,13 @@ var $author$project$View$Answer$viewEditorProgressBar = function (completionPerc
 };
 var $author$project$View$Answer$viewEditorShell = F2(
 	function (props, survey) {
-		var totalCount = $elm$core$List$length(survey.T);
+		var totalCount = $elm$core$List$length(survey.U);
 		var safeIdx = A3(
 			$elm$core$Basics$clamp,
 			0,
 			A2($elm$core$Basics$max, 0, totalCount - 1),
-			props.a5);
-		var stats = $author$project$Types$computeStats(survey.T);
+			props.a9);
+		var stats = $author$project$Types$computeStats(survey.U);
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -8735,13 +8749,13 @@ var $author$project$View$Answer$viewEditorShell = F2(
 				]),
 			_List_fromArray(
 				[
-					A2($author$project$View$Answer$viewEditorTopBar, survey.e, survey.aE),
-					$author$project$View$Answer$viewEditorProgressBar(stats.a8),
+					A2($author$project$View$Answer$viewEditorTopBar, survey.b, survey.aH),
+					$author$project$View$Answer$viewEditorProgressBar(stats.bc),
 					A5($author$project$View$Answer$viewCurrentQuestion, props, survey, stats, safeIdx, totalCount)
 				]));
 	});
 var $author$project$View$Answer$view = function (props) {
-	var _v0 = props.Q;
+	var _v0 = props.R;
 	if (_v0.$ === 1) {
 		return $author$project$View$Answer$viewNotFound;
 	} else {
@@ -8834,7 +8848,7 @@ var $author$project$Codec$encodeAnswerValue = function (val) {
 };
 var $author$project$Codec$encodeQuestion = function (q) {
 	var optionFields = function () {
-		var _v0 = q.bk;
+		var _v0 = q.bo;
 		switch (_v0.$) {
 			case 1:
 				var opts = _v0.a;
@@ -8861,32 +8875,32 @@ var $author$project$Codec$encodeQuestion = function (q) {
 			_Utils_Tuple2(
 			'status',
 			$elm$json$Json$Encode$string(
-				$author$project$Codec$encodeStatus(q.aT))),
+				$author$project$Codec$encodeStatus(q.aW))),
 			_Utils_Tuple2(
 			'answer',
-			$author$project$Codec$encodeAnswerValue(q.aQ)),
+			$author$project$Codec$encodeAnswerValue(q.aT)),
 			_Utils_Tuple2(
 			'memo',
-			$elm$json$Json$Encode$string(q.ak))
+			$elm$json$Json$Encode$string(q.am))
 		]);
 	var baseFields = _List_fromArray(
 		[
 			_Utils_Tuple2(
 			'id',
-			$elm$json$Json$Encode$string(q.e)),
+			$elm$json$Json$Encode$string(q.b)),
 			_Utils_Tuple2(
 			'category',
-			$elm$json$Json$Encode$string(q.ar)),
+			$elm$json$Json$Encode$string(q.au)),
 			_Utils_Tuple2(
 			'text',
 			$elm$json$Json$Encode$string(q.r)),
 			_Utils_Tuple2(
 			'description',
-			$elm$json$Json$Encode$string(q.au)),
+			$elm$json$Json$Encode$string(q.ax)),
 			_Utils_Tuple2(
 			'type',
 			$elm$json$Json$Encode$string(
-				$author$project$Codec$encodeFormatType(q.bk)))
+				$author$project$Codec$encodeFormatType(q.bo)))
 		]);
 	return $elm$json$Json$Encode$object(
 		_Utils_ap(
@@ -8899,31 +8913,31 @@ var $author$project$Codec$encodeSurvey = function (survey) {
 			[
 				_Utils_Tuple2(
 				'schemaVersion',
-				$elm$json$Json$Encode$string(survey.a6)),
+				$elm$json$Json$Encode$string(survey.ba)),
 				_Utils_Tuple2(
 				'id',
-				$elm$json$Json$Encode$string(survey.e)),
+				$elm$json$Json$Encode$string(survey.b)),
 				_Utils_Tuple2(
 				'name',
-				$elm$json$Json$Encode$string(survey.aE)),
+				$elm$json$Json$Encode$string(survey.aH)),
 				_Utils_Tuple2(
 				'overview',
-				$elm$json$Json$Encode$string(survey.bq)),
+				$elm$json$Json$Encode$string(survey.bu)),
 				_Utils_Tuple2(
 				'createdAt',
-				$elm$json$Json$Encode$int(survey.br)),
+				$elm$json$Json$Encode$int(survey.bv)),
 				_Utils_Tuple2(
 				'updatedAt',
-				$elm$json$Json$Encode$int(survey.bs)),
+				$elm$json$Json$Encode$int(survey.bw)),
 				_Utils_Tuple2(
 				'questions',
-				A2($elm$json$Json$Encode$list, $author$project$Codec$encodeQuestion, survey.T))
+				A2($elm$json$Json$Encode$list, $author$project$Codec$encodeQuestion, survey.U))
 			]));
 };
 var $author$project$Codec$encodeCompactAnswers = function (survey) {
 	var encodeItem = function (q) {
 		var answerField = function () {
-			var _v0 = q.aQ;
+			var _v0 = q.aT;
 			if (!_v0.$) {
 				return _List_Nil;
 			} else {
@@ -8931,26 +8945,26 @@ var $author$project$Codec$encodeCompactAnswers = function (survey) {
 					[
 						_Utils_Tuple2(
 						'answer',
-						$author$project$Codec$encodeAnswerValue(q.aQ))
+						$author$project$Codec$encodeAnswerValue(q.aT))
 					]);
 			}
 		}();
 		var memoField = $elm$core$String$isEmpty(
-			$elm$core$String$trim(q.ak)) ? _List_Nil : _List_fromArray(
+			$elm$core$String$trim(q.am)) ? _List_Nil : _List_fromArray(
 			[
 				_Utils_Tuple2(
 				'memo',
-				$elm$json$Json$Encode$string(q.ak))
+				$elm$json$Json$Encode$string(q.am))
 			]);
 		var base = _List_fromArray(
 			[
 				_Utils_Tuple2(
 				'id',
-				$elm$json$Json$Encode$string(q.e)),
+				$elm$json$Json$Encode$string(q.b)),
 				_Utils_Tuple2(
 				'status',
 				$elm$json$Json$Encode$string(
-					$author$project$Codec$encodeStatus(q.aT)))
+					$author$project$Codec$encodeStatus(q.aW)))
 			]);
 		return $elm$json$Json$Encode$object(
 			_Utils_ap(
@@ -8962,13 +8976,13 @@ var $author$project$Codec$encodeCompactAnswers = function (survey) {
 			[
 				_Utils_Tuple2(
 				'schemaVersion',
-				$elm$json$Json$Encode$string(survey.a6)),
+				$elm$json$Json$Encode$string(survey.ba)),
 				_Utils_Tuple2(
 				'surveyName',
-				$elm$json$Json$Encode$string(survey.aE)),
+				$elm$json$Json$Encode$string(survey.aH)),
 				_Utils_Tuple2(
 				'answers',
-				A2($elm$json$Json$Encode$list, encodeItem, survey.T))
+				A2($elm$json$Json$Encode$list, encodeItem, survey.U))
 			]));
 };
 var $author$project$Prompts$formatNoteSection = function (rawNote) {
@@ -8978,12 +8992,12 @@ var $author$project$Prompts$formatNoteSection = function (rawNote) {
 var $author$project$Prompts$buildFullExportPromptWithNote = F3(
 	function (survey, jsonString, rawNote) {
 		var noteSection = $author$project$Prompts$formatNoteSection(rawNote);
-		return '以下は「AI質問回答支援アプリ」から出力された質問集と回答結果（質問文を含む完全版）です。\u000D\u000A質問集の名称: ' + (survey.aE + ('\u000D\u000A\u000D\u000A### 指示\u000D\u000A1. 下記の JSON 内の各質問に対する `answer`（回答内容）、`status`（answered / pending / excluded / unanswered）、および `memo`（補足・自信度・保留理由など）をすべて分析してください。\u000D\u000A2. 回答内容を踏まえて、現在の整理内容・分析（診断結果、計画案、要件など）を更新してください。\u000D\u000A3. 不足情報・深掘りすべき点・追加で確認したい事項がある場合は、**すでに回答済みの内容と重複しない新たな質問集**を所定の JSON 形式（`schemaVersion: \u00221.0\u0022`）で出力してください。\u000D\u000A4. 目的達成に十分な情報が揃っており追加の質問が不要な場合は、これまでの回答を踏まえた**最終的なまとめ（提案、診断レポート、計画書、要件定義など）**を出力してください。\u000D\u000A' + (noteSection + ('\u000D\u000A' + ($author$project$Prompts$fence + ('json\u000D\u000A' + (jsonString + ('\u000D\u000A' + $author$project$Prompts$fence))))))));
+		return '以下は「AI質問回答支援アプリ」から出力された質問集と回答結果（質問文を含む完全版）です。\u000D\u000A質問集の名称: ' + (survey.aH + ('\u000D\u000A\u000D\u000A### 指示\u000D\u000A1. 下記の JSON 内の各質問に対する `answer`（回答内容）、`status`（answered / pending / excluded / unanswered）、および `memo`（補足・自信度・保留理由など）をすべて分析してください。\u000D\u000A2. 回答内容を踏まえて、現在の整理内容・分析（診断結果、計画案、要件など）を更新してください。\u000D\u000A3. 不足情報・深掘りすべき点・追加で確認したい事項がある場合は、**すでに回答済みの内容と重複しない新たな質問集**を所定の JSON 形式（`schemaVersion: \u00221.0\u0022`）で出力してください。\u000D\u000A4. 目的達成に十分な情報が揃っており追加の質問が不要な場合は、これまでの回答を踏まえた**最終的なまとめ（提案、診断レポート、計画書、要件定義など）**を出力してください。\u000D\u000A' + (noteSection + ('\u000D\u000A' + ($author$project$Prompts$fence + ('json\u000D\u000A' + (jsonString + ('\u000D\u000A' + $author$project$Prompts$fence))))))));
 	});
 var $author$project$Prompts$buildCompactExportPromptWithNote = F3(
 	function (survey, jsonString, rawNote) {
 		var noteSection = $author$project$Prompts$formatNoteSection(rawNote);
-		return '以下は「' + (survey.aE + ('」に対する回答結果です。\u000D\u000A\u000D\u000A### 指示\u000D\u000A1. 先に出力した各質問の `id` と照合し、`answer`（回答内容）、`status`（answered / pending / excluded / unanswered）、`memo`（補足・自信度・保留理由など）を分析してください。\u000D\u000A2. 回答内容を踏まえて、現在の整理内容・分析（診断結果、計画案、要件など）を更新してください。\u000D\u000A3. 不足情報・深掘りすべき点・追加で確認したい事項がある場合は、**すでに回答済みの内容と重複しない新たな質問集**を所定の JSON 形式（`schemaVersion: \u00221.0\u0022`）で出力してください。\u000D\u000A4. 目的達成に十分な情報が揃っており追加の質問が不要な場合は、これまでの回答を踏まえた**最終的なまとめ（提案、診断レポート、計画書、要件定義など）**を出力してください。\u000D\u000A' + (noteSection + ('\u000D\u000A' + ($author$project$Prompts$fence + ('json\u000D\u000A' + (jsonString + ('\u000D\u000A' + $author$project$Prompts$fence))))))));
+		return '以下は「' + (survey.aH + ('」に対する回答結果です。\u000D\u000A\u000D\u000A### 指示\u000D\u000A1. 先に出力した各質問の `id` と照合し、`answer`（回答内容）、`status`（answered / pending / excluded / unanswered）、`memo`（補足・自信度・保留理由など）を分析してください。\u000D\u000A2. 回答内容を踏まえて、現在の整理内容・分析（診断結果、計画案、要件など）を更新してください。\u000D\u000A3. 不足情報・深掘りすべき点・追加で確認したい事項がある場合は、**すでに回答済みの内容と重複しない新たな質問集**を所定の JSON 形式（`schemaVersion: \u00221.0\u0022`）で出力してください。\u000D\u000A4. 目的達成に十分な情報が揃っており追加の質問が不要な場合は、これまでの回答を踏まえた**最終的なまとめ（提案、診断レポート、計画書、要件定義など）**を出力してください。\u000D\u000A' + (noteSection + ('\u000D\u000A' + ($author$project$Prompts$fence + ('json\u000D\u000A' + (jsonString + ('\u000D\u000A' + $author$project$Prompts$fence))))))));
 	});
 var $author$project$View$Export$buildExportSpec = F3(
 	function (mode, exportNote, survey) {
@@ -8994,9 +9008,9 @@ var $author$project$View$Export$buildExportSpec = F3(
 					2,
 					$author$project$Codec$encodeCompactAnswers(survey));
 				return {
-					ab: 'text/plain',
-					K: A3($author$project$Prompts$buildCompactExportPromptWithNote, survey, jsonStr, exportNote),
-					ai: survey.e + '_answers_for_ai.txt'
+					ac: 'text/plain',
+					L: A3($author$project$Prompts$buildCompactExportPromptWithNote, survey, jsonStr, exportNote),
+					aj: survey.b + '_answers_for_ai.txt'
 				};
 			case 1:
 				var jsonStr = A2(
@@ -9004,18 +9018,18 @@ var $author$project$View$Export$buildExportSpec = F3(
 					2,
 					$author$project$Codec$encodeSurvey(survey));
 				return {
-					ab: 'text/plain',
-					K: A3($author$project$Prompts$buildFullExportPromptWithNote, survey, jsonStr, exportNote),
-					ai: survey.e + '_full_for_ai.txt'
+					ac: 'text/plain',
+					L: A3($author$project$Prompts$buildFullExportPromptWithNote, survey, jsonStr, exportNote),
+					aj: survey.b + '_full_for_ai.txt'
 				};
 			default:
 				return {
-					ab: 'application/json',
-					K: A2(
+					ac: 'application/json',
+					L: A2(
 						$elm$json$Json$Encode$encode,
 						2,
 						$author$project$Codec$encodeSurvey(survey)),
-					ai: survey.e + '.json'
+					aj: survey.b + '.json'
 				};
 		}
 	});
@@ -9051,29 +9065,31 @@ var $author$project$View$Export$DownloadExportText = F3(
 	function (a, b, c) {
 		return {$: 5, a: a, b: b, c: c};
 	});
-var $author$project$View$Export$viewExportActions = function (spec) {
-	return A2(
-		$elm$html$Html$div,
-		_List_fromArray(
-			[
-				$elm$html$Html$Attributes$class($author$project$View$Common$btnGroupClass)
-			]),
-		_List_fromArray(
-			[
-				A4(
-				$author$project$View$Common$viewActionButton,
-				$author$project$View$Common$btnPrimarySmClass,
-				false,
-				$author$project$View$Export$CopyExportText(spec.K),
-				'コピー'),
-				A4(
-				$author$project$View$Common$viewActionButton,
-				$author$project$View$Common$btnSecondarySmClass,
-				false,
-				A3($author$project$View$Export$DownloadExportText, spec.ai, spec.ab, spec.K),
-				'ダウンロード')
-			]));
-};
+var $author$project$View$Export$viewExportActions = F2(
+	function (spec, isCopied) {
+		var copyLabel = isCopied ? 'コピーしました' : 'コピー';
+		return A2(
+			$elm$html$Html$div,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$class($author$project$View$Common$btnGroupClass)
+				]),
+			_List_fromArray(
+				[
+					A4(
+					$author$project$View$Common$viewActionButton,
+					$author$project$View$Common$btnPrimarySmClass,
+					false,
+					$author$project$View$Export$CopyExportText(spec.L),
+					copyLabel),
+					A4(
+					$author$project$View$Common$viewActionButton,
+					$author$project$View$Common$btnSecondarySmClass,
+					false,
+					A3($author$project$View$Export$DownloadExportText, spec.aj, spec.ac, spec.L),
+					'ダウンロード')
+				]));
+	});
 var $author$project$View$Export$UpdateExportNote = function (a) {
 	return {$: 3, a: a};
 };
@@ -9109,8 +9125,8 @@ var $author$project$View$Export$viewExportNoteArea = function (exportNote) {
 				_List_Nil)
 			]));
 };
-var $author$project$View$Export$viewExportPanel = F4(
-	function (sid, mode, exportNote, spec) {
+var $author$project$View$Export$viewExportPanel = F5(
+	function (sid, mode, exportNote, spec, isCopied) {
 		return A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -9128,7 +9144,7 @@ var $author$project$View$Export$viewExportPanel = F4(
 					_List_fromArray(
 						[
 							A2($author$project$View$Export$viewModeTabs, sid, mode),
-							$author$project$View$Export$viewExportActions(spec)
+							A2($author$project$View$Export$viewExportActions, spec, isCopied)
 						])),
 					A2(
 					$author$project$View$Common$viewIf,
@@ -9142,7 +9158,7 @@ var $author$project$View$Export$viewExportPanel = F4(
 						]),
 					_List_fromArray(
 						[
-							$elm$html$Html$text(spec.K)
+							$elm$html$Html$text(spec.L)
 						]))
 				]));
 	});
@@ -9183,14 +9199,14 @@ var $author$project$View$Export$viewNextStepPanel = A2(
 				])),
 			A4($author$project$View$Common$viewActionButton, $author$project$View$Common$btnPrimarySmClass, false, $author$project$View$Export$OpenImportPage, '新しい質問リストを読み込む →')
 		]));
-var $author$project$View$Export$viewExportContent = F3(
-	function (survey, mode, exportNote) {
+var $author$project$View$Export$viewExportContent = F4(
+	function (survey, mode, exportNote, isCopied) {
 		var subHeaderActions = {
-			bt: $author$project$View$Export$OpenList(survey.e),
-			bv: A2($author$project$View$Export$SetExportMode, survey.e, mode),
-			bB: $author$project$View$Export$BackToAnswer(survey.e)
+			bx: $author$project$View$Export$OpenList(survey.b),
+			bz: A2($author$project$View$Export$SetExportMode, survey.b, mode),
+			bG: $author$project$View$Export$BackToAnswer(survey.b)
 		};
-		var stats = $author$project$Types$computeStats(survey.T);
+		var stats = $author$project$Types$computeStats(survey.U);
 		var spec = A3($author$project$View$Export$buildExportSpec, mode, exportNote, survey);
 		return A2(
 			$elm$html$Html$div,
@@ -9201,12 +9217,12 @@ var $author$project$View$Export$viewExportContent = F3(
 			_List_fromArray(
 				[
 					A4($author$project$View$Common$viewSurveySubHeader, subHeaderActions, survey, stats, 1),
-					A4($author$project$View$Export$viewExportPanel, survey.e, mode, exportNote, spec),
+					A5($author$project$View$Export$viewExportPanel, survey.b, mode, exportNote, spec, isCopied),
 					$author$project$View$Export$viewNextStepPanel
 				]));
 	});
 var $author$project$View$Export$view = function (props) {
-	var _v0 = props.Q;
+	var _v0 = props.R;
 	if (_v0.$ === 1) {
 		return A2(
 			$elm$html$Html$div,
@@ -9220,7 +9236,7 @@ var $author$project$View$Export$view = function (props) {
 				]));
 	} else {
 		var survey = _v0.a;
-		return A3($author$project$View$Export$viewExportContent, survey, props.aD, props.u);
+		return A4($author$project$View$Export$viewExportContent, survey, props.aG, props.u, props.a1);
 	}
 };
 var $author$project$View$Import$viewImportError = function (err) {
@@ -9514,9 +9530,9 @@ var $author$project$View$Settings$view = function (settings) {
 					[
 						$elm$html$Html$text('設定')
 					])),
-				$author$project$View$Settings$viewThemeSetting(settings.bg),
-				$author$project$View$Settings$viewFontSizeSetting(settings.bp),
-				$author$project$View$Settings$viewExportModeSetting(settings.X)
+				$author$project$View$Settings$viewThemeSetting(settings.bk),
+				$author$project$View$Settings$viewFontSizeSetting(settings.bt),
+				$author$project$View$Settings$viewExportModeSetting(settings.Y)
 			]));
 };
 var $author$project$View$HomeMsg = function (a) {
@@ -9547,7 +9563,7 @@ var $author$project$View$viewPage = function (vm) {
 			return A2(
 				$elm$html$Html$map,
 				$author$project$View$HomeMsg,
-				$author$project$View$Home$view(vm.bb));
+				$author$project$View$Home$view(vm.bf));
 		case 1:
 			return A2(
 				$elm$html$Html$map,
@@ -9557,17 +9573,17 @@ var $author$project$View$viewPage = function (vm) {
 			return A2(
 				$elm$html$Html$map,
 				$author$project$View$AnswerMsg,
-				$author$project$View$Answer$view(vm.aQ));
+				$author$project$View$Answer$view(vm.aT));
 		case 3:
 			return A2(
 				$elm$html$Html$map,
 				$author$project$View$ListMsg,
-				$author$project$View$List$view(vm.bx));
+				$author$project$View$List$view(vm.bB));
 		case 4:
 			return A2(
 				$elm$html$Html$map,
 				$author$project$View$ExportMsg,
-				$author$project$View$Export$view(vm.bj));
+				$author$project$View$Export$view(vm.bn));
 		case 5:
 			return A2(
 				$elm$html$Html$map,
@@ -9612,11 +9628,11 @@ var $author$project$View$view = function (vm) {
 				A2(
 				$elm$html$Html$Attributes$attribute,
 				'data-theme',
-				$author$project$View$themeToAttribute(vm.g.bg)),
+				$author$project$View$themeToAttribute(vm.g.bk)),
 				A2(
 				$elm$html$Html$Attributes$attribute,
 				'data-font-size',
-				$author$project$View$fontSizeToAttribute(vm.g.bp))
+				$author$project$View$fontSizeToAttribute(vm.g.bt))
 			]),
 		_List_fromArray(
 			[
@@ -9624,12 +9640,30 @@ var $author$project$View$view = function (vm) {
 				$author$project$View$Common$viewIf,
 				!$author$project$View$isAnswerPage(vm.o),
 				$author$project$View$viewTopBar(vm.o)),
-				A2($author$project$View$viewBanners, vm.C, vm.A),
+				A2($author$project$View$viewBanners, vm.D, vm.A),
 				$author$project$View$viewMainContainer(vm)
 			]));
 };
+var $author$project$Main$isTargetCopied = F2(
+	function (target, copied) {
+		if (!copied.$) {
+			var active = copied.a;
+			return _Utils_eq(active.ar, target);
+		} else {
+			return false;
+		}
+	});
+var $author$project$Main$CopiedInitialPrompt = 0;
 var $author$project$Main$toHomeProps = function (model) {
-	return {ae: model.ae, a: model.a, t: model.t, O: model.O, W: model.W, Y: model.Y};
+	return {
+		af: model.af,
+		a: model.a,
+		t: model.t,
+		P: model.P,
+		bF: A2($author$project$Main$isTargetCopied, 0, model.C),
+		X: model.X,
+		Z: model.Z
+	};
 };
 var $author$project$SurveyLogic$findSurvey = F2(
 	function (sid, surveys) {
@@ -9637,7 +9671,7 @@ var $author$project$SurveyLogic$findSurvey = F2(
 			A2(
 				$elm$core$List$filter,
 				function (s) {
-					return _Utils_eq(s.e, sid);
+					return _Utils_eq(s.b, sid);
 				},
 				surveys));
 	});
@@ -9647,11 +9681,11 @@ var $author$project$Main$toListProps = function (model) {
 		var sid = _v0.a;
 		var filter = _v0.b;
 		return {
-			Q: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
-			a4: filter
+			R: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
+			a8: filter
 		};
 	} else {
-		return {Q: $elm$core$Maybe$Nothing, a4: 0};
+		return {R: $elm$core$Maybe$Nothing, a8: 0};
 	}
 };
 var $author$project$Main$toAnswerProps = function (model) {
@@ -9660,45 +9694,52 @@ var $author$project$Main$toAnswerProps = function (model) {
 		var sid = _v0.a;
 		var idx = _v0.b;
 		return {
-			Q: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
+			R: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
 			h: model.h,
-			a5: idx,
+			a9: idx,
 			j: model.j
 		};
 	} else {
-		return {Q: $elm$core$Maybe$Nothing, h: model.h, a5: 0, j: model.j};
+		return {R: $elm$core$Maybe$Nothing, h: model.h, a9: 0, j: model.j};
 	}
 };
+var $author$project$Main$CopiedExportText = 1;
 var $author$project$Main$toExportProps = function (model) {
 	var _v0 = model.o;
 	if (_v0.$ === 4) {
 		var sid = _v0.a;
 		var mode = _v0.b;
 		return {
-			aD: mode,
-			Q: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
+			aG: mode,
+			R: A2($author$project$SurveyLogic$findSurvey, sid, model.a),
+			a1: A2($author$project$Main$isTargetCopied, 1, model.C),
 			u: model.u
 		};
 	} else {
-		return {aD: model.g.X, Q: $elm$core$Maybe$Nothing, u: model.u};
+		return {
+			aG: model.g.Y,
+			R: $elm$core$Maybe$Nothing,
+			a1: A2($author$project$Main$isTargetCopied, 1, model.C),
+			u: model.u
+		};
 	}
 };
 var $author$project$Main$toViewModel = function (model) {
 	return {
-		bb: $author$project$Main$toHomeProps(model),
+		bf: $author$project$Main$toHomeProps(model),
 		o: model.o,
 		A: A2(
 			$elm$core$Maybe$map,
 			function ($) {
-				return $.ap;
+				return $.as;
 			},
 			model.A),
-		aQ: $author$project$Main$toAnswerProps(model),
-		bj: $author$project$Main$toExportProps(model),
+		aT: $author$project$Main$toAnswerProps(model),
+		bn: $author$project$Main$toExportProps(model),
 		g: model.g,
 		n: model.n,
-		bx: $author$project$Main$toListProps(model),
-		C: model.C
+		bB: $author$project$Main$toListProps(model),
+		D: model.D
 	};
 };
 var $author$project$Main$view = function (model) {
@@ -9739,13 +9780,13 @@ var $author$project$Main$syncDraftByIndex = F3(
 			A2(
 				$elm$core$Basics$composeR,
 				function ($) {
-					return $.T;
+					return $.U;
 				},
 				$author$project$SurveyLogic$getQuestionAt(idx)),
 			A2($author$project$SurveyLogic$findSurvey, sid, model.a));
 		if (!_v0.$) {
 			var question = _v0.a;
-			var _v1 = question.aQ;
+			var _v1 = question.aT;
 			if (_v1.$ === 4) {
 				var n = _v1.a;
 				return _Utils_update(
@@ -9816,7 +9857,7 @@ var $elm$core$String$left = F2(
 var $elm$core$String$indexes = _String_indexes;
 var $elm$url$Url$Url = F6(
 	function (protocol, host, port_, path, query, fragment) {
-		return {aC: host, aF: path, aM: port_, aN: query, aY: fragment, a$: protocol};
+		return {aF: host, aI: path, aP: port_, aQ: query, a$: fragment, a3: protocol};
 	});
 var $elm$core$String$toInt = _String_toInt;
 var $elm$core$String$contains = _String_contains;
@@ -9978,7 +10019,7 @@ var $author$project$Main$clearTransientStates = F2(
 			var _v0 = model.h;
 			if (_v0.$ === 1) {
 				var errState = _v0.a;
-				return $author$project$View$Answer$NumberDraft(errState.aB);
+				return $author$project$View$Answer$NumberDraft(errState.aE);
 			} else {
 				return model.h;
 			}
@@ -9987,6 +10028,7 @@ var $author$project$Main$clearTransientStates = F2(
 		return _Utils_update(
 			model,
 			{
+				C: $elm$core$Maybe$Nothing,
 				u: nextExportNote,
 				n: _Utils_update(
 					form,
@@ -10035,6 +10077,38 @@ var $author$project$Types$ExportPage = F2(
 	function (a, b) {
 		return {$: 4, a: a, b: b};
 	});
+var $elm$core$Process$sleep = _Process_sleep;
+var $elm$core$Basics$always = F2(
+	function (a, _v0) {
+		return a;
+	});
+var $author$project$Main$AutoClearCopied = function (a) {
+	return {$: 7, a: a};
+};
+var $author$project$Ports$copyToClipboard = _Platform_outgoingPort('copyToClipboard', $elm$json$Json$Encode$string);
+var $author$project$Main$triggerCopy = F3(
+	function (target, content, model) {
+		var nextId = model.al + 1;
+		return _Utils_Tuple2(
+			_Utils_update(
+				model,
+				{
+					C: $elm$core$Maybe$Just(
+						{b: nextId, ar: target}),
+					al: nextId
+				}),
+			$elm$core$Platform$Cmd$batch(
+				_List_fromArray(
+					[
+						$author$project$Ports$copyToClipboard(content),
+						A2(
+						$elm$core$Task$perform,
+						$elm$core$Basics$always(
+							$author$project$Main$System(
+								$author$project$Main$AutoClearCopied(nextId))),
+						$elm$core$Process$sleep(2200))
+					])));
+	});
 var $author$project$Ports$deleteSurvey = _Platform_outgoingPort('deleteSurvey', $elm$json$Json$Encode$string);
 var $author$project$Main$deleteSurvey = F2(
 	function (sid, model) {
@@ -10044,16 +10118,15 @@ var $author$project$Main$deleteSurvey = F2(
 				a: A2(
 					$elm$core$List$filter,
 					function (s) {
-						return !_Utils_eq(s.e, sid);
+						return !_Utils_eq(s.b, sid);
 					},
 					model.a),
-				O: $author$project$View$Home$NoDeleteTarget
+				P: $author$project$View$Home$NoDeleteTarget
 			});
 		return _Utils_Tuple2(
 			nextModel,
 			$author$project$Ports$deleteSurvey(sid));
 	});
-var $author$project$Ports$copyToClipboard = _Platform_outgoingPort('copyToClipboard', $elm$json$Json$Encode$string);
 var $author$project$View$Home$ConfirmingDelete = function (a) {
 	return {$: 1, a: a};
 };
@@ -10061,7 +10134,7 @@ var $author$project$SurveyLogic$renameSurvey = F3(
 	function (nowMillis, newName, survey) {
 		return _Utils_update(
 			survey,
-			{aE: newName, bs: nowMillis});
+			{aH: newName, bw: nowMillis});
 	});
 var $author$project$Ports$saveSurvey = _Platform_outgoingPort('saveSurvey', $elm$core$Basics$identity);
 var $author$project$Main$saveSurveyCmd = F2(
@@ -10083,7 +10156,7 @@ var $author$project$Main$applySurveyUpdate = F3(
 				a: A2(
 					$elm$core$List$map,
 					function (s) {
-						return _Utils_eq(s.e, sid) ? transformSurvey(s) : s;
+						return _Utils_eq(s.b, sid) ? transformSurvey(s) : s;
 					},
 					model.a)
 			});
@@ -10092,7 +10165,7 @@ var $author$project$Main$confirmSurveyRename = function (model) {
 	var _v0 = model.t;
 	if (_v0.$ === 1) {
 		var target = _v0.a;
-		var trimmed = $elm$core$String$trim(target.al);
+		var trimmed = $elm$core$String$trim(target.an);
 		if ($elm$core$String$isEmpty(trimmed)) {
 			return $author$project$Main$withNoCmd(
 				_Utils_update(
@@ -10101,14 +10174,14 @@ var $author$project$Main$confirmSurveyRename = function (model) {
 		} else {
 			var nextModel = A3(
 				$author$project$Main$applySurveyUpdate,
-				target.at,
-				A2($author$project$SurveyLogic$renameSurvey, model.F, trimmed),
+				target.aw,
+				A2($author$project$SurveyLogic$renameSurvey, model.G, trimmed),
 				_Utils_update(
 					model,
 					{t: $author$project$View$Home$NotRenaming}));
 			return _Utils_Tuple2(
 				nextModel,
-				A2($author$project$Main$saveSurveyCmd, target.at, nextModel));
+				A2($author$project$Main$saveSurveyCmd, target.aw, nextModel));
 		}
 	} else {
 		return $author$project$Main$withNoCmd(model);
@@ -10129,7 +10202,7 @@ var $author$project$SurveyLogic$findNextUnansweredIndex = F2(
 					function (_v0) {
 						var idx = _v0.a;
 						var q = _v0.b;
-						return (_Utils_cmp(idx, afterIdx) > 0) && (!q.aT);
+						return (_Utils_cmp(idx, afterIdx) > 0) && (!q.aW);
 					},
 					A2($elm$core$List$indexedMap, $elm$core$Tuple$pair, questions))));
 	});
@@ -10149,7 +10222,7 @@ var $author$project$Main$openSurveyAtFirstUnanswered = F2(
 				A2(
 					$author$project$Types$AnswerPage,
 					sid,
-					$author$project$SurveyLogic$firstUnansweredIndex(survey.T)),
+					$author$project$SurveyLogic$firstUnansweredIndex(survey.U)),
 				model);
 		} else {
 			return $author$project$Main$withNoCmd(model);
@@ -10159,10 +10232,7 @@ var $author$project$Main$updateHome = F2(
 	function (msg, model) {
 		switch (msg.$) {
 			case 0:
-				return A2(
-					$author$project$Main$withCmd,
-					$author$project$Ports$copyToClipboard($author$project$Prompts$initialPrompt),
-					model);
+				return A3($author$project$Main$triggerCopy, 0, $author$project$Prompts$initialPrompt, model);
 			case 1:
 				return A2(
 					$author$project$Main$withCmd,
@@ -10172,12 +10242,12 @@ var $author$project$Main$updateHome = F2(
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
-						{Y: !model.Y}));
+						{Z: !model.Z}));
 			case 3:
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
-						{W: !model.W}));
+						{X: !model.X}));
 			case 4:
 				return A2($author$project$Main$navigateTo, $author$project$Types$ImportPage, model);
 			case 5:
@@ -10193,7 +10263,7 @@ var $author$project$Main$updateHome = F2(
 				var sid = msg.a;
 				return A2(
 					$author$project$Main$navigateTo,
-					A2($author$project$Types$ExportPage, sid, model.g.X),
+					A2($author$project$Types$ExportPage, sid, model.g.Y),
 					model);
 			case 8:
 				var sid = msg.a;
@@ -10203,7 +10273,7 @@ var $author$project$Main$updateHome = F2(
 						model,
 						{
 							t: $author$project$View$Home$Renaming(
-								{al: currentName, at: sid})
+								{an: currentName, aw: sid})
 						}));
 			case 9:
 				var draft = msg.a;
@@ -10217,7 +10287,7 @@ var $author$project$Main$updateHome = F2(
 								t: $author$project$View$Home$Renaming(
 									_Utils_update(
 										target,
-										{al: draft}))
+										{an: draft}))
 							}));
 				} else {
 					return $author$project$Main$withNoCmd(model);
@@ -10235,7 +10305,7 @@ var $author$project$Main$updateHome = F2(
 					_Utils_update(
 						model,
 						{
-							O: $author$project$View$Home$ConfirmingDelete(sid)
+							P: $author$project$View$Home$ConfirmingDelete(sid)
 						}));
 			case 13:
 				var sid = msg.a;
@@ -10244,7 +10314,7 @@ var $author$project$Main$updateHome = F2(
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
-						{O: $author$project$View$Home$NoDeleteTarget}));
+						{P: $author$project$View$Home$NoDeleteTarget}));
 		}
 	});
 var $author$project$Main$updateList = F2(
@@ -10257,7 +10327,7 @@ var $author$project$Main$updateList = F2(
 				var sid = msg.a;
 				return A2(
 					$author$project$Main$navigateTo,
-					A2($author$project$Types$ExportPage, sid, model.g.X),
+					A2($author$project$Types$ExportPage, sid, model.g.Y),
 					model);
 			case 2:
 				var sid = msg.a;
@@ -10286,7 +10356,7 @@ var $author$project$Main$updateGuide = F2(
 var $author$project$SurveyLogic$clearQuestionAnswer = function (question) {
 	return _Utils_update(
 		question,
-		{aQ: $author$project$Types$NoAnswer, aT: 0});
+		{aT: $author$project$Types$NoAnswer, aW: 0});
 };
 var $author$project$SurveyLogic$applyFreeText = F2(
 	function (value, question) {
@@ -10294,8 +10364,8 @@ var $author$project$SurveyLogic$applyFreeText = F2(
 			$elm$core$String$trim(value)) ? $author$project$SurveyLogic$clearQuestionAnswer(question) : _Utils_update(
 			question,
 			{
-				aQ: $author$project$Types$TextAnswer(value),
-				aT: 1
+				aT: $author$project$Types$TextAnswer(value),
+				aW: 1
 			});
 	});
 var $author$project$View$Answer$EditingQuestion = function (a) {
@@ -10305,7 +10375,7 @@ var $author$project$SurveyLogic$setQuestionMemo = F2(
 	function (memoText, question) {
 		return _Utils_update(
 			question,
-			{ak: memoText});
+			{am: memoText});
 	});
 var $author$project$Main$updateEditDraft = F2(
 	function (transformDraft, model) {
@@ -10331,8 +10401,8 @@ var $author$project$SurveyLogic$applyNumberAnswer = F2(
 		return _Utils_update(
 			question,
 			{
-				aQ: $author$project$Types$NumberAnswer(num),
-				aT: 1
+				aT: $author$project$Types$NumberAnswer(num),
+				aW: 1
 			});
 	});
 var $author$project$SurveyLogic$updateSurveyQuestion = F4(
@@ -10340,13 +10410,13 @@ var $author$project$SurveyLogic$updateSurveyQuestion = F4(
 		return _Utils_update(
 			survey,
 			{
-				T: A2(
+				U: A2(
 					$elm$core$List$map,
 					function (q) {
-						return _Utils_eq(q.e, qid) ? transformQuestion(q) : q;
+						return _Utils_eq(q.b, qid) ? transformQuestion(q) : q;
 					},
-					survey.T),
-				bs: nowMillis
+					survey.U),
+				bw: nowMillis
 			});
 	});
 var $author$project$Main$saveQuestionUpdate = F4(
@@ -10354,7 +10424,7 @@ var $author$project$Main$saveQuestionUpdate = F4(
 		var nextModel = A3(
 			$author$project$Main$applySurveyUpdate,
 			sid,
-			A3($author$project$SurveyLogic$updateSurveyQuestion, model.F, qid, transformQuestion),
+			A3($author$project$SurveyLogic$updateSurveyQuestion, model.G, qid, transformQuestion),
 			model);
 		return _Utils_Tuple2(
 			nextModel,
@@ -10394,21 +10464,21 @@ var $author$project$Main$applyNumberInput = F4(
 						model,
 						{
 							h: $author$project$View$Answer$NumberInvalid(
-								{aB: raw, y: '有効な数値を入力してください（例: 100 または 3.5）。'})
+								{aE: raw, y: '有効な数値を入力してください（例: 100 または 3.5）。'})
 						}));
 			}
 		}
 	});
 var $author$project$SurveyLogic$applyQuestionEdit = F2(
 	function (draft, question) {
-		var trimmedCategory = $elm$core$String$trim(draft.ar);
+		var trimmedCategory = $elm$core$String$trim(draft.au);
 		var nextCategory = $elm$core$String$isEmpty(trimmedCategory) ? '全般' : trimmedCategory;
 		return _Utils_update(
 			question,
 			{
 				r: $elm$core$String$trim(draft.r),
-				ar: nextCategory,
-				au: $elm$core$String$trim(draft.au)
+				au: nextCategory,
+				ax: $elm$core$String$trim(draft.ax)
 			});
 	});
 var $author$project$Main$saveQuestionEdit = F3(
@@ -10434,8 +10504,8 @@ var $author$project$SurveyLogic$applySingleChoice = F2(
 		return _Utils_update(
 			question,
 			{
-				aQ: $author$project$Types$SingleChoiceAnswer(option),
-				aT: 1
+				aT: $author$project$Types$SingleChoiceAnswer(option),
+				aW: 1
 			});
 	});
 var $author$project$SurveyLogic$applyBooleanAnswer = F2(
@@ -10443,8 +10513,8 @@ var $author$project$SurveyLogic$applyBooleanAnswer = F2(
 		return _Utils_update(
 			question,
 			{
-				aQ: $author$project$Types$BoolAnswer(boolVal),
-				aT: 1
+				aT: $author$project$Types$BoolAnswer(boolVal),
+				aW: 1
 			});
 	});
 var $author$project$SurveyLogic$resolveNextUnansweredIndex = F2(
@@ -10465,7 +10535,7 @@ var $author$project$Main$goToNextUnanswered = F3(
 		var _v0 = A2($author$project$SurveyLogic$findSurvey, sid, model.a);
 		if (!_v0.$) {
 			var survey = _v0.a;
-			var targetIdx = A2($author$project$SurveyLogic$resolveNextUnansweredIndex, currentIdx, survey.T);
+			var targetIdx = A2($author$project$SurveyLogic$resolveNextUnansweredIndex, currentIdx, survey.U);
 			return A2(
 				$author$project$Main$navigateTo,
 				A2($author$project$Types$AnswerPage, sid, targetIdx),
@@ -10477,7 +10547,7 @@ var $author$project$Main$goToNextUnanswered = F3(
 var $author$project$SurveyLogic$toggleMultipleOption = F2(
 	function (option, question) {
 		var currentList = function () {
-			var _v0 = question.aQ;
+			var _v0 = question.aT;
 			if (_v0.$ === 3) {
 				var xs = _v0.a;
 				return xs;
@@ -10495,8 +10565,8 @@ var $author$project$SurveyLogic$toggleMultipleOption = F2(
 		return $elm$core$List$isEmpty(nextList) ? $author$project$SurveyLogic$clearQuestionAnswer(question) : _Utils_update(
 			question,
 			{
-				aQ: $author$project$Types$MultipleChoiceAnswer(nextList),
-				aT: 1
+				aT: $author$project$Types$MultipleChoiceAnswer(nextList),
+				aW: 1
 			});
 	});
 var $author$project$SurveyLogic$defaultStatusForAnswer = function (answer) {
@@ -10504,13 +10574,13 @@ var $author$project$SurveyLogic$defaultStatusForAnswer = function (answer) {
 };
 var $author$project$SurveyLogic$toggleQuestionStatus = F2(
 	function (targetStatus, question) {
-		return _Utils_eq(question.aT, targetStatus) ? _Utils_update(
+		return _Utils_eq(question.aW, targetStatus) ? _Utils_update(
 			question,
 			{
-				aT: $author$project$SurveyLogic$defaultStatusForAnswer(question.aQ)
+				aW: $author$project$SurveyLogic$defaultStatusForAnswer(question.aT)
 			}) : _Utils_update(
 			question,
-			{aT: targetStatus});
+			{aW: targetStatus});
 	});
 var $author$project$Main$updateAnswer = F2(
 	function (msg, model) {
@@ -10527,7 +10597,7 @@ var $author$project$Main$updateAnswer = F2(
 				var sid = msg.a;
 				return A2(
 					$author$project$Main$navigateTo,
-					A2($author$project$Types$ExportPage, sid, model.g.X),
+					A2($author$project$Types$ExportPage, sid, model.g.Y),
 					model);
 			case 3:
 				var sid = msg.a;
@@ -10633,7 +10703,7 @@ var $author$project$Main$updateAnswer = F2(
 						model,
 						{
 							j: $author$project$View$Answer$EditingQuestion(
-								{r: question.r, ar: question.ar, au: question.au})
+								{r: question.r, au: question.au, ax: question.ax})
 						}));
 			case 15:
 				var category = msg.a;
@@ -10643,7 +10713,7 @@ var $author$project$Main$updateAnswer = F2(
 						function (d) {
 							return _Utils_update(
 								d,
-								{ar: category});
+								{au: category});
 						},
 						model));
 			case 16:
@@ -10665,7 +10735,7 @@ var $author$project$Main$updateAnswer = F2(
 						function (d) {
 							return _Utils_update(
 								d,
-								{au: description});
+								{ax: description});
 						},
 						model));
 			case 18:
@@ -10706,10 +10776,7 @@ var $author$project$Main$updateExport = F2(
 						{u: note}));
 			case 4:
 				var content = msg.a;
-				return A2(
-					$author$project$Main$withCmd,
-					$author$project$Ports$copyToClipboard(content),
-					model);
+				return A3($author$project$Main$triggerCopy, 1, content, model);
 			case 5:
 				var filename = msg.a;
 				var mime = msg.b;
@@ -10971,7 +11038,7 @@ var $author$project$Codec$encodeSettings = function (settings) {
 				'theme',
 				$elm$json$Json$Encode$string(
 					function () {
-						var _v0 = settings.bg;
+						var _v0 = settings.bk;
 						if (!_v0) {
 							return 'light';
 						} else {
@@ -10982,7 +11049,7 @@ var $author$project$Codec$encodeSettings = function (settings) {
 				'fontSize',
 				$elm$json$Json$Encode$string(
 					function () {
-						var _v1 = settings.bp;
+						var _v1 = settings.bt;
 						switch (_v1) {
 							case 0:
 								return 'small';
@@ -10996,7 +11063,7 @@ var $author$project$Codec$encodeSettings = function (settings) {
 				'defaultExportMode',
 				$elm$json$Json$Encode$string(
 					function () {
-						var _v2 = settings.X;
+						var _v2 = settings.Y;
 						switch (_v2) {
 							case 0:
 								return 'compact_prompt';
@@ -11026,7 +11093,7 @@ var $author$project$Main$updateSettings = F2(
 						{
 							g: _Utils_update(
 								current,
-								{bg: theme})
+								{bk: theme})
 						}));
 			case 1:
 				var fontSize = msg.a;
@@ -11036,7 +11103,7 @@ var $author$project$Main$updateSettings = F2(
 						{
 							g: _Utils_update(
 								current,
-								{bp: fontSize})
+								{bt: fontSize})
 						}));
 			default:
 				var mode = msg.a;
@@ -11046,7 +11113,7 @@ var $author$project$Main$updateSettings = F2(
 						{
 							g: _Utils_update(
 								current,
-								{X: mode})
+								{Y: mode})
 						}));
 		}
 	});
@@ -11060,7 +11127,7 @@ var $author$project$Main$updateUi = F2(
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
-						{C: $elm$core$Maybe$Nothing}));
+						{D: $elm$core$Maybe$Nothing}));
 			case 2:
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
@@ -11089,11 +11156,6 @@ var $author$project$Main$updateUi = F2(
 				return A2($author$project$Main$updateGuide, guideMsg, model);
 		}
 	});
-var $elm$core$Process$sleep = _Process_sleep;
-var $elm$core$Basics$always = F2(
-	function (a, _v0) {
-		return a;
-	});
 var $author$project$Main$AutoDismissToast = function (a) {
 	return {$: 6, a: a};
 };
@@ -11114,7 +11176,7 @@ var $author$project$Main$parseDigitChoiceIndex = function (key) {
 };
 var $author$project$Main$handleFormatShortcutKey = F4(
 	function (lowerKey, sid, question, model) {
-		var _v0 = question.bk;
+		var _v0 = question.bo;
 		switch (_v0.$) {
 			case 1:
 				var options = _v0.a;
@@ -11127,7 +11189,7 @@ var $author$project$Main$handleFormatShortcutKey = F4(
 						return A4(
 							$author$project$Main$saveQuestionUpdate,
 							sid,
-							question.e,
+							question.b,
 							$author$project$SurveyLogic$applySingleChoice(opt),
 							model);
 					} else {
@@ -11147,7 +11209,7 @@ var $author$project$Main$handleFormatShortcutKey = F4(
 						return A4(
 							$author$project$Main$saveQuestionUpdate,
 							sid,
-							question.e,
+							question.b,
 							$author$project$SurveyLogic$toggleMultipleOption(opt),
 							model);
 					} else {
@@ -11160,12 +11222,12 @@ var $author$project$Main$handleFormatShortcutKey = F4(
 				return ((lowerKey === '1') || (lowerKey === 'y')) ? A4(
 					$author$project$Main$saveQuestionUpdate,
 					sid,
-					question.e,
+					question.b,
 					$author$project$SurveyLogic$applyBooleanAnswer(true),
 					model) : (((lowerKey === '2') || (lowerKey === 'n')) ? A4(
 					$author$project$Main$saveQuestionUpdate,
 					sid,
-					question.e,
+					question.b,
 					$author$project$SurveyLogic$applyBooleanAnswer(false),
 					model) : $author$project$Main$withNoCmd(model));
 			default:
@@ -11184,37 +11246,37 @@ var $author$project$Main$dispatchAnswerKey = F6(
 		var goNext = function (_v0) {
 			return (_Utils_cmp(idx, totalCount - 1) > -1) ? A2(
 				$author$project$Main$navigateTo,
-				A2($author$project$Types$ExportPage, sid, model.g.X),
+				A2($author$project$Types$ExportPage, sid, model.g.Y),
 				model) : A2(
 				$author$project$Main$navigateTo,
 				A2($author$project$Types$AnswerPage, sid, idx + 1),
 				model);
 		};
-		var noMod = (!info.Z) && ((!info.aa) && (!info.v));
-		return info.a3 ? ((info.l === 'Escape') ? A2($author$project$Main$withCmd, $author$project$Main$focusAnswerInputCmd, model) : ((info.v && (info.l === 'ArrowLeft')) ? goPrev(0) : ((info.v && (info.l === 'ArrowRight')) ? goNext(0) : (((info.Z || info.aa) && (info.an && (info.l === 'Enter'))) ? goPrev(0) : ((info.v && (lowerKey === 'p')) ? A4(
+		var noMod = (!info._) && ((!info.ab) && (!info.v));
+		return info.a7 ? ((info.l === 'Escape') ? A2($author$project$Main$withCmd, $author$project$Main$focusAnswerInputCmd, model) : ((info.v && (info.l === 'ArrowLeft')) ? goPrev(0) : ((info.v && (info.l === 'ArrowRight')) ? goNext(0) : (((info._ || info.ab) && (info.ap && (info.l === 'Enter'))) ? goPrev(0) : ((info.v && (lowerKey === 'p')) ? A4(
 			$author$project$Main$saveQuestionUpdate,
 			sid,
-			question.e,
+			question.b,
 			$author$project$SurveyLogic$toggleQuestionStatus(2),
 			model) : ((info.v && (lowerKey === 'x')) ? A4(
 			$author$project$Main$saveQuestionUpdate,
 			sid,
-			question.e,
+			question.b,
 			$author$project$SurveyLogic$toggleQuestionStatus(3),
-			model) : ((info.v && (lowerKey === 'u')) ? A3($author$project$Main$goToNextUnanswered, sid, idx, model) : ((info.v && (lowerKey === 'm')) ? A2($author$project$Main$withCmd, $author$project$Main$focusMemoInputCmd, model) : $author$project$Main$withNoCmd(model))))))))) : (((info.Z || info.aa) && (info.an && (info.l === 'Enter'))) ? goPrev(0) : (((info.Z || info.aa) && (info.l === 'Enter')) ? goNext(0) : ((info.v && (info.l === 'ArrowLeft')) ? goPrev(0) : ((info.v && (info.l === 'ArrowRight')) ? goNext(0) : ((noMod && (info.l === 'ArrowLeft')) ? goPrev(0) : ((noMod && (info.l === 'ArrowRight')) ? goNext(0) : ((noMod && ((!info.aZ) && (info.l === 'Enter'))) ? goNext(0) : ((noMod && (lowerKey === 'p')) ? A4(
+			model) : ((info.v && (lowerKey === 'u')) ? A3($author$project$Main$goToNextUnanswered, sid, idx, model) : ((info.v && (lowerKey === 'm')) ? A2($author$project$Main$withCmd, $author$project$Main$focusMemoInputCmd, model) : $author$project$Main$withNoCmd(model))))))))) : (((info._ || info.ab) && (info.ap && (info.l === 'Enter'))) ? goPrev(0) : (((info._ || info.ab) && (info.l === 'Enter')) ? goNext(0) : ((info.v && (info.l === 'ArrowLeft')) ? goPrev(0) : ((info.v && (info.l === 'ArrowRight')) ? goNext(0) : ((noMod && (info.l === 'ArrowLeft')) ? goPrev(0) : ((noMod && (info.l === 'ArrowRight')) ? goNext(0) : ((noMod && ((!info.a0) && (info.l === 'Enter'))) ? goNext(0) : ((noMod && (lowerKey === 'p')) ? A4(
 			$author$project$Main$saveQuestionUpdate,
 			sid,
-			question.e,
+			question.b,
 			$author$project$SurveyLogic$toggleQuestionStatus(2),
 			model) : ((noMod && (lowerKey === 'x')) ? A4(
 			$author$project$Main$saveQuestionUpdate,
 			sid,
-			question.e,
+			question.b,
 			$author$project$SurveyLogic$toggleQuestionStatus(3),
 			model) : ((noMod && (lowerKey === 'u')) ? A3($author$project$Main$goToNextUnanswered, sid, idx, model) : ((noMod && (lowerKey === 'c')) ? A4(
 			$author$project$Main$saveQuestionUpdate,
 			sid,
-			question.e,
+			question.b,
 			$author$project$SurveyLogic$clearQuestionAnswer,
 			_Utils_update(
 				model,
@@ -11235,18 +11297,18 @@ var $author$project$Main$handleAnswerKeyDown = F2(
 				return $author$project$Main$withNoCmd(model);
 			} else {
 				var survey = _v3.a;
-				var totalCount = $elm$core$List$length(survey.T);
+				var totalCount = $elm$core$List$length(survey.U);
 				var safeIdx = A3(
 					$elm$core$Basics$clamp,
 					0,
 					A2($elm$core$Basics$max, 0, totalCount - 1),
 					idx);
-				var _v4 = A2($author$project$SurveyLogic$getQuestionAt, safeIdx, survey.T);
+				var _v4 = A2($author$project$SurveyLogic$getQuestionAt, safeIdx, survey.U);
 				if (_v4.$ === 1) {
 					return $author$project$Main$withNoCmd(model);
 				} else {
 					var question = _v4.a;
-					return A6($author$project$Main$dispatchAnswerKey, info, survey.e, safeIdx, totalCount, question, model);
+					return A6($author$project$Main$dispatchAnswerKey, info, survey.b, safeIdx, totalCount, question, model);
 				}
 			}
 		} else {
@@ -11263,14 +11325,14 @@ var $author$project$Main$updateSystem = F2(
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
-						{ae: zone}));
+						{af: zone}));
 			case 2:
 				var posix = msg.a;
 				return $author$project$Main$withNoCmd(
 					_Utils_update(
 						model,
 						{
-							F: $elm$time$Time$posixToMillis(posix)
+							G: $elm$time$Time$posixToMillis(posix)
 						}));
 			case 3:
 				var posix = msg.a;
@@ -11278,7 +11340,7 @@ var $author$project$Main$updateSystem = F2(
 					_Utils_update(
 						model,
 						{
-							F: $elm$time$Time$posixToMillis(posix)
+							G: $elm$time$Time$posixToMillis(posix)
 						}));
 			case 4:
 				var err = msg.a;
@@ -11286,34 +11348,50 @@ var $author$project$Main$updateSystem = F2(
 					_Utils_update(
 						model,
 						{
-							C: $elm$core$Maybe$Just(err)
+							D: $elm$core$Maybe$Just(err)
 						}));
 			case 5:
 				var text = msg.a;
-				var nextId = model.aj + 1;
-				return _Utils_Tuple2(
-					_Utils_update(
-						model,
-						{
-							A: $elm$core$Maybe$Just(
-								{e: nextId, ap: text}),
-							aj: nextId
-						}),
-					A2(
-						$elm$core$Task$perform,
-						$elm$core$Basics$always(
-							$author$project$Main$System(
-								$author$project$Main$AutoDismissToast(nextId))),
-						$elm$core$Process$sleep(2800)));
+				if (A2($elm$core$String$contains, 'コピー', text)) {
+					return $author$project$Main$withNoCmd(model);
+				} else {
+					var nextId = model.ak + 1;
+					return _Utils_Tuple2(
+						_Utils_update(
+							model,
+							{
+								A: $elm$core$Maybe$Just(
+									{b: nextId, as: text}),
+								ak: nextId
+							}),
+						A2(
+							$elm$core$Task$perform,
+							$elm$core$Basics$always(
+								$author$project$Main$System(
+									$author$project$Main$AutoDismissToast(nextId))),
+							$elm$core$Process$sleep(2800)));
+				}
 			case 6:
 				var targetId = msg.a;
 				var _v1 = model.A;
 				if (!_v1.$) {
 					var active = _v1.a;
-					return _Utils_eq(active.e, targetId) ? $author$project$Main$withNoCmd(
+					return _Utils_eq(active.b, targetId) ? $author$project$Main$withNoCmd(
 						_Utils_update(
 							model,
 							{A: $elm$core$Maybe$Nothing})) : $author$project$Main$withNoCmd(model);
+				} else {
+					return $author$project$Main$withNoCmd(model);
+				}
+			case 7:
+				var targetId = msg.a;
+				var _v2 = model.C;
+				if (!_v2.$) {
+					var active = _v2.a;
+					return _Utils_eq(active.b, targetId) ? $author$project$Main$withNoCmd(
+						_Utils_update(
+							model,
+							{C: $elm$core$Maybe$Nothing})) : $author$project$Main$withNoCmd(model);
 				} else {
 					return $author$project$Main$withNoCmd(model);
 				}
@@ -11331,18 +11409,18 @@ var $author$project$SurveyLogic$resolveSurveyId = F3(
 		return A2(
 			$elm$core$List$any,
 			function (s) {
-				return _Utils_eq(s.e, survey.e);
+				return _Utils_eq(s.b, survey.b);
 			},
 			existingSurveys) ? _Utils_update(
 			survey,
-			{e: generatedId}) : survey;
+			{b: generatedId}) : survey;
 	});
 var $author$project$SurveyLogic$ensureTimestamps = F2(
 	function (nowMillis, survey) {
-		var created = (!survey.br) ? nowMillis : survey.br;
+		var created = (!survey.bv) ? nowMillis : survey.bv;
 		return _Utils_update(
 			survey,
-			{br: created, bs: nowMillis});
+			{bv: created, bw: nowMillis});
 	});
 var $elm$json$Json$Decode$decodeString = _Json_runOnString;
 var $elm$core$Dict$RBEmpty_elm_builtin = {$: -2};
@@ -11513,19 +11591,19 @@ var $author$project$Codec$validateUniqueIds = function (survey) {
 		function (q, _v1) {
 			var seen = _v1.a;
 			var dups = _v1.b;
-			return A2($elm$core$Set$member, q.e, seen) ? _Utils_Tuple2(
+			return A2($elm$core$Set$member, q.b, seen) ? _Utils_Tuple2(
 				seen,
-				A2($elm$core$List$cons, q.e, dups)) : _Utils_Tuple2(
-				A2($elm$core$Set$insert, q.e, seen),
+				A2($elm$core$List$cons, q.b, dups)) : _Utils_Tuple2(
+				A2($elm$core$Set$insert, q.b, seen),
 				dups);
 		});
 	var _v0 = A3(
 		$elm$core$List$foldl,
 		checkDup,
 		_Utils_Tuple2($elm$core$Set$empty, _List_Nil),
-		survey.T);
+		survey.U);
 	var duplicates = _v0.b;
-	return $elm$core$List$isEmpty(survey.T) ? $elm$core$Result$Err('質問一覧（questions）が0件です。少なくとも1つ以上の質問を含めてください。') : ($elm$core$List$isEmpty(duplicates) ? $elm$core$Result$Ok(survey) : $elm$core$Result$Err(
+	return $elm$core$List$isEmpty(survey.U) ? $elm$core$Result$Err('質問一覧（questions）が0件です。少なくとも1つ以上の質問を含めてください。') : ($elm$core$List$isEmpty(duplicates) ? $elm$core$Result$Ok(survey) : $elm$core$Result$Err(
 		'質問IDが重複しています: ' + A2(
 			$elm$core$String$join,
 			', ',
@@ -11579,7 +11657,7 @@ var $author$project$Codec$decodeExternalSurvey = F3(
 	});
 var $author$project$Main$importDecodedSurvey = F3(
 	function (rawText, newId, model) {
-		var _v0 = A3($author$project$Codec$decodeExternalSurvey, model.F, newId, rawText);
+		var _v0 = A3($author$project$Codec$decodeExternalSurvey, model.G, newId, rawText);
 		if (_v0.$ === 1) {
 			var errMsg = _v0.a;
 			var form = model.n;
@@ -11597,17 +11675,17 @@ var $author$project$Main$importDecodedSurvey = F3(
 			var survey = _v0.a;
 			var finalSurvey = A2(
 				$author$project$SurveyLogic$ensureTimestamps,
-				model.F,
+				model.G,
 				A3($author$project$SurveyLogic$resolveSurveyId, newId, model.a, survey));
-			var firstIdx = $author$project$SurveyLogic$firstUnansweredIndex(finalSurvey.T);
+			var firstIdx = $author$project$SurveyLogic$firstUnansweredIndex(finalSurvey.U);
 			var nextModel = A3(
 				$author$project$Main$syncDraftByIndex,
-				finalSurvey.e,
+				finalSurvey.b,
 				firstIdx,
 				_Utils_update(
 					model,
 					{
-						o: A2($author$project$Types$AnswerPage, finalSurvey.e, firstIdx),
+						o: A2($author$project$Types$AnswerPage, finalSurvey.b, firstIdx),
 						A: $elm$core$Maybe$Nothing,
 						a: A2($elm$core$List$cons, finalSurvey, model.a),
 						u: '',
@@ -11675,7 +11753,7 @@ var $elm$time$Time$Every = F2(
 	});
 var $elm$time$Time$State = F2(
 	function (taggers, processes) {
-		return {aX: taggers, a2: processes};
+		return {a_: taggers, a6: processes};
 	});
 var $elm$time$Time$init = $elm$core$Task$succeed(
 	A2($elm$time$Time$State, $elm$core$Dict$empty, $elm$core$Dict$empty));
@@ -11814,7 +11892,7 @@ var $elm$time$Time$spawnHelp = F3(
 	});
 var $elm$time$Time$onEffects = F3(
 	function (router, subs, _v0) {
-		var processes = _v0.a2;
+		var processes = _v0.a6;
 		var newTaggers = A3($elm$core$List$foldl, $elm$time$Time$addMySub, $elm$core$Dict$empty, subs);
 		var rightStep = F3(
 			function (_v6, id, _v7) {
@@ -11880,7 +11958,7 @@ var $elm$time$Time$onEffects = F3(
 	});
 var $elm$time$Time$onSelfMsg = F3(
 	function (router, interval, state) {
-		var _v0 = A2($elm$core$Dict$get, interval, state.aX);
+		var _v0 = A2($elm$core$Dict$get, interval, state.a_);
 		if (_v0.$ === 1) {
 			return $elm$core$Task$succeed(state);
 		} else {
@@ -11931,13 +12009,13 @@ var $elm$browser$Browser$Events$MySub = F3(
 	});
 var $elm$browser$Browser$Events$State = F2(
 	function (subs, pids) {
-		return {aG: pids, aH: subs};
+		return {aJ: pids, aK: subs};
 	});
 var $elm$browser$Browser$Events$init = $elm$core$Task$succeed(
 	A2($elm$browser$Browser$Events$State, _List_Nil, $elm$core$Dict$empty));
 var $elm$browser$Browser$Events$Event = F2(
 	function (key, event) {
-		return {l: key, aK: event};
+		return {l: key, aN: event};
 	});
 var $elm$browser$Browser$Events$spawn = F3(
 	function (router, key, _v0) {
@@ -12039,7 +12117,7 @@ var $elm$browser$Browser$Events$onEffects = F3(
 			stepLeft,
 			stepBoth,
 			stepRight,
-			state.aG,
+			state.aJ,
 			$elm$core$Dict$fromList(newSubs),
 			_Utils_Tuple3(_List_Nil, $elm$core$Dict$empty, _List_Nil));
 		var deadPids = _v0.a;
@@ -12067,7 +12145,7 @@ var $elm$browser$Browser$Events$onEffects = F3(
 	});
 var $elm$browser$Browser$Events$onSelfMsg = F3(
 	function (router, _v0, state) {
-		var event = _v0.aK;
+		var event = _v0.aN;
 		var key = _v0.l;
 		var toMessage = function (_v2) {
 			var subKey = _v2.a;
@@ -12077,7 +12155,7 @@ var $elm$browser$Browser$Events$onSelfMsg = F3(
 			var decoder = _v3.c;
 			return _Utils_eq(subKey, key) ? A2(_Browser_decodeEvent, decoder, event) : $elm$core$Maybe$Nothing;
 		};
-		var messages = A2($elm$core$List$filterMap, toMessage, state.aH);
+		var messages = A2($elm$core$List$filterMap, toMessage, state.aK);
 		return A2(
 			$elm$core$Task$andThen,
 			function (_v1) {
@@ -12110,7 +12188,7 @@ var $elm$browser$Browser$Events$on = F3(
 var $elm$browser$Browser$Events$Document = 0;
 var $elm$browser$Browser$Events$onKeyDown = A2($elm$browser$Browser$Events$on, 0, 'keydown');
 var $author$project$Main$AnswerKeyDown = function (a) {
-	return {$: 7, a: a};
+	return {$: 8, a: a};
 };
 var $author$project$Ports$onStorageError = _Platform_incomingPort('onStorageError', $elm$json$Json$Decode$string);
 var $author$project$Main$GotStorageError = function (a) {
@@ -12118,7 +12196,7 @@ var $author$project$Main$GotStorageError = function (a) {
 };
 var $author$project$Main$KeyEventInfo = F7(
 	function (key, ctrl, meta, alt, shift, isTextInput, isButton) {
-		return {v: alt, l: key, Z: ctrl, aa: meta, an: shift, aZ: isButton, a3: isTextInput};
+		return {v: alt, l: key, _: ctrl, ab: meta, ap: shift, a0: isButton, a7: isTextInput};
 	});
 var $elm$core$String$toUpper = _String_toUpper;
 var $author$project$Main$isButtonDecoder = A2(
@@ -12211,5 +12289,5 @@ var $author$project$Main$subscriptions = function (model) {
 		_Utils_ap(baseSubs, keySub));
 };
 var $author$project$Main$main = $elm$browser$Browser$element(
-	{bc: $author$project$Main$init, be: $author$project$Main$view, bn: $author$project$Main$update, bA: $author$project$Main$subscriptions});
+	{bg: $author$project$Main$init, bi: $author$project$Main$view, br: $author$project$Main$update, bE: $author$project$Main$subscriptions});
 _Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$value)(0)}});}(this));
