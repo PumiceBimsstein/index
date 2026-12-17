@@ -1269,3 +1269,117 @@ button {
   justify-content: center;
   line-height: 1;
 }
+
+
+/* ==========================================================================
+   13. Motion & Micro-interactions (変化の視認性向上)
+   ========================================================================== */
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ページやパネルの切り替わり時にふわっと表示 */
+.main-container > *,
+.editor-canvas,
+.sub-header,
+.question-list,
+.survey-item {
+  animation: fadeInSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ボタン・選択肢のクリック時の「押し込み感」 */
+.btn:active:not(:disabled),
+.btn-chip:active:not(:disabled),
+.editor-choice-item:active,
+.editor-bool-btn:active,
+.text-link-btn:active {
+  transform: scale(0.97);
+}
+
+/* 選択状態・フォーカス・ホバーの変化を少しゆっくり視認しやすく */
+.editor-choice-item,
+.editor-bool-btn,
+.btn,
+.btn-chip,
+.meta-status,
+.survey-item,
+.question-list-item {
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 選択肢のラジオ/チェックマーカーが埋まる動き */
+.editor-choice-marker {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.editor-choice-selected .editor-choice-marker {
+  transform: scale(1.08);
+}
+
+/* プログレスバーの伸び縮みを視認しやすく */
+.progress-fill,
+.editor-progress-fill {
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 入力欄のフォーカスリングを滑らかに */
+.text-input,
+.textarea-input,
+.editor-textarea,
+.editor-number-input,
+.editor-memo-input {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* OSの「視差効果を減らす」設定に配慮 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* 「回答をコピー」ボタンの黄色い光による強い点滅 */
+@keyframes copyButtonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7), 0 0 8px rgba(250, 204, 21, 0.4);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(250, 204, 21, 0), 0 0 22px rgba(250, 204, 21, 0.95);
+    filter: brightness(1.2);
+  }
+}
+
+.export-actions-block .btn-primary {
+  animation: copyButtonPulse 1.4s ease-in-out infinite;
+}
+
+.export-actions-block .btn-primary:hover {
+  animation: none;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.8);
+}

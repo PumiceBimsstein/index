@@ -5847,10 +5847,9 @@ var $author$project$View$viewBrandButton = A2(
 		]),
 	_List_fromArray(
 		[
-			$elm$html$Html$text('AI質問回答支援')
+			$elm$html$Html$text('Answer the Query')
 		]));
 var $author$project$Types$GuidePage = {$: 6};
-var $author$project$Types$ImportPage = {$: 1};
 var $author$project$Types$SettingsPage = {$: 5};
 var $author$project$View$Common$btnGhostSmClass = 'btn btn-ghost btn-sm';
 var $elm$json$Json$Encode$bool = _Json_wrap;
@@ -5899,10 +5898,6 @@ var $author$project$View$viewTopBarActions = function (currentPage) {
 				$author$project$View$Common$viewIf,
 				!_Utils_eq(currentPage, $author$project$Types$HomePage),
 				A2($author$project$View$viewNavButton, $author$project$Types$HomePage, 'ホーム')),
-				A2(
-				$author$project$View$Common$viewIf,
-				!_Utils_eq(currentPage, $author$project$Types$ImportPage),
-				A2($author$project$View$viewNavButton, $author$project$Types$ImportPage, '＋ 質問データ読み込み')),
 				A2(
 				$author$project$View$Common$viewIf,
 				!_Utils_eq(currentPage, $author$project$Types$GuidePage),
@@ -10167,6 +10162,7 @@ var $author$project$Types$ExportPage = F2(
 	function (a, b) {
 		return {$: 4, a: a, b: b};
 	});
+var $author$project$Types$ImportPage = {$: 1};
 var $elm$core$Process$sleep = _Process_sleep;
 var $elm$core$Basics$always = F2(
 	function (a, _v0) {
